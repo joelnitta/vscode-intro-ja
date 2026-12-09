@@ -35,7 +35,7 @@ life_cycle: 'pre-alpha'
 license: 'CC-BY 4.0'
 
 # Link to the source repository for this lesson
-source: 'https://github.com/joelnitta/vscode-intro'
+source: 'https://github.com/joelnitta/vscode-intro-ja'
 
 # Default branch of your lesson
 branch: 'main'
