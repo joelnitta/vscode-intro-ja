@@ -1,99 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/404.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/404.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/CLAUDE.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/CLAUDE.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/CODE_OF_CONDUCT.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/CODE_OF_CONDUCT.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/LICENSE.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/LICENSE.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/citation.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/aio.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/claude-code-setup.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/citation.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/dev-containers.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/claude-code-setup.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/git-safety-net.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/dev-containers.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/index.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/git-safety-net.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/404.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/images.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/CLAUDE.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/index.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/CODE_OF_CONDUCT.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/404.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/LICENSE.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/CLAUDE.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/citation.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/CODE_OF_CONDUCT.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/claude-code-setup.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/LICENSE.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/dev-containers.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/aio.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/git-safety-net.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/citation.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/index.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/claude-code-setup.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/introduction.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/dev-containers.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/profiles.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/git-safety-net.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/prompting-and-context.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/images.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/reference.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/index.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/vscode-basics.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/instructor-notes.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/when-things-go-wrong.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/introduction.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/instructor/working-with-the-agent.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/key-points.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/introduction.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/profiles.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/profiles.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/prompting-and-context.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/prompting-and-context.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/reference.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/reference.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/vscode-basics.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/vscode-basics.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/when-things-go-wrong.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/when-things-go-wrong.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor/working-with-the-agent.html</loc>
   </url>
   <url>
-    <loc>https://joelnitta.github.io/vscode-intro/working-with-the-agent.html</loc>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/instructor-notes.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/introduction.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/key-points.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/profiles.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/prompting-and-context.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/reference.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/vscode-basics.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/when-things-go-wrong.html</loc>
+  </url>
+  <url>
+    <loc>https://joelnitta.github.io/vscode-intro-ja/working-with-the-agent.html</loc>
   </url>
 </urlset>
