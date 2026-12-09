@@ -18,13 +18,13 @@ carpentry: 'incubator'
 # carpentry_description: "Custom Carpentry"
 
 # Overall title for pages.
-title: 'Introduction to VS Code with an AI Agent'
+title: 'AI エージェントと学ぶ VS Code 入門'
 
 # Date the lesson was created (YYYY-MM-DD, this is empty by default)
 created: '2026-12-07'
 
 # Comma-separated list of keywords for the lesson
-keywords: 'VS Code, AI, agent, Claude Code, git, lesson, The Carpentries'
+keywords: 'VS Code, AI, エージェント, Claude Code, git, レッスン, The Carpentries'
 
 # Life cycle stage of the lesson
 # refer to <https://docs.carpentries.org/resources/curriculum/lesson-life-cycle.html> for details
@@ -95,3 +95,5 @@ profiles:
 # sandpaper and varnish versions) should live
 
 
+
+lang: ja

@@ -38,7 +38,7 @@ exercises: 10
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Claude Code を API キーに接続する
+## Claude Code を API キーに接続する {#connect-claude-code-to-the-api-key}
 
 Claude Code は個人の Claude アカウントでサインインできますが、このワークショップでは、代わりに講師から提供された **API キー**を使います。
 API キーは `sk-ant-` で始まる長い秘密の文字列です。
