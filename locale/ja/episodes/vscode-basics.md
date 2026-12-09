@@ -1,120 +1,117 @@
 ---
-title: 'A tour of VS Code'
+title: 'VS Code ツアー'
 teaching: 15
 exercises: 10
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- What is VS Code and how is it organised?
-- How do I open a project folder, edit files, and use the terminal?
+- VS Code とは何で、どのように構成されていますか？
+- プロジェクトフォルダを開き、ファイルを編集し、ターミナルを使うにはどうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Open a project folder in VS Code.
-- Identify the Activity Bar, Side Bar, editor, Panel, and Status Bar.
-- Edit and save a file, and preview a Markdown file.
-- Open the integrated terminal and the Command Palette.
+- VS Code でプロジェクトフォルダを開く
+- アクティビティバー、サイドバー、エディタ、パネル、ステータスバーを見分ける
+- ファイルを編集して保存し、Markdown ファイルをプレビューする
+- 統合ターミナルとコマンドパレットを開く
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## What is VS Code?
+## VS Code とは？
 
-**Visual Studio Code** (VS Code) is a free text editor made by Microsoft. It is a *code* editor
-because it has many features that help with programming, but it is just as useful for plain text,
-Markdown, data files like CSV, and web pages. It can be extended with **extensions**, and in the
-next episodes we will add one: the Claude Code agent.
+**Visual Studio Code**（VS Code）は、Microsoft が作った無料のテキストエディタです。
+プログラミングに役立つ機能が多数あるため*コード*エディタと呼ばれますが、プレーンテキスト、Markdown、CSV のようなデータファイル、ウェブページにも同じように便利です。
+**拡張機能**で機能を追加でき、次のエピソードでは Claude Code エージェントという拡張機能を 1 つ追加します。
 
-## Opening a project folder
+## プロジェクトフォルダを開く
 
-VS Code works best when you open a whole **folder** rather than single files. That folder is
-called your **workspace**, and it is also the area the AI agent will be allowed to work in.
+VS Code は、個々のファイルではなくフォルダ全体を開くと最もうまく機能します。
+そのフォルダは**ワークスペース**と呼ばれ、AI エージェントが作業を許可される範囲でもあります。
 
-1. Make sure you have downloaded and unzipped `field-notes.zip` as described in the [Setup](../learners/setup.md) instructions.
-2. In VS Code, choose **File > Open Folder...** (on macOS, **File > Open...**).
-3. Select the `field-notes` folder and click **Open** (or **Select Folder**).
-4. If VS Code asks *"Do you trust the authors of the files in this folder?"*, click **Yes, I trust the authors**. These are our own files.
+1. [セットアップ](../learners/setup.md)の手順に従って、`field-notes.zip` をダウンロードして解凍してあることを確認します。
+2. VS Code で **File > Open Folder...** を選びます（macOS では **File > Open...**）。
+3. `field-notes` フォルダを選び、**Open**（または **Select Folder**）をクリックします。
+4. VS Code が *"Do you trust the authors of the files in this folder?"* と尋ねたら、**Yes, I trust the authors** をクリックします。これらは私たち自身のファイルです。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Workspace trust
+### ワークスペースの信頼
 
-VS Code asks about trust because some files in a project can tell tools to run code.
-Only trust folders whose contents you know. The same idea applies to AI agents: only give
-them access to folders you are happy for them to read and change.
+プロジェクト内の一部のファイルは、ツールにコードを実行させることができるため、VS Code は信頼について尋ねます。
+内容を把握しているフォルダだけを信頼してください。
+AI エージェントにも同じ考え方が当てはまります。読んだり変更したりされても構わないフォルダにだけ、アクセスを許可しましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## The parts of the window
+## ウィンドウの各部分
 
-![The main parts of the VS Code window.](fig/vscode-window.png){alt='Screenshot of VS Code with the field-notes folder open. Coloured boxes label five areas: the Activity Bar, a narrow column of icons on the far left; the Side Bar, showing the Explorer file list; the Editor, showing README.md; the Panel below the editor, showing the Terminal; and the Status Bar along the bottom edge.'}
+![VS Code ウィンドウの主な部分](fig/vscode-window.png){alt='field-notes フォルダを開いた VS Code のスクリーンショット。色付きの枠で 5 つの領域が示されている。左端の細いアイコンの列であるアクティビティバー、Explorer のファイル一覧を表示しているサイドバー、README.md を表示しているエディタ、エディタの下にあってターミナルを表示しているパネル、下端に沿ったステータスバー。'}
 
-- **Activity Bar** (the narrow strip of icons on the far left): switches what the Side Bar shows.
-  The ones we use today are **Explorer** (files), **Search**, **Source Control** (git), and **Extensions**.
-- **Side Bar**: next to the Activity Bar. With Explorer selected, it lists the files in your workspace.
-- **Editor**: the big area in the middle, where files open in **tabs**.
-- **Panel**: below the editor. It holds the **Terminal**, among other things. Toggle it with
-  **View > Terminal**.
-- **Status Bar**: the strip at the bottom. It shows information such as the current git branch.
+- **アクティビティバー**（左端の細いアイコンの列）：サイドバーに表示する内容を切り替えます。
+  今日使うのは、**Explorer**（ファイル）、**Search**、**Source Control**（git）、**Extensions** です。
+- **サイドバー**：アクティビティバーの隣にあります。Explorer を選ぶと、ワークスペース内のファイルが一覧表示されます。
+- **エディタ**：中央の大きな領域で、ファイルが**タブ**で開きます。
+- **パネル**：エディタの下にあり、とりわけ**ターミナル**が入っています。
+  **View > Terminal** で表示を切り替えられます。
+- **ステータスバー**：下端の帯です。現在の git ブランチなどの情報が表示されます。
 
-## Editing a file
+## ファイルを編集する
 
-Click `README.md` in the Explorer to open it. Add a line describing the project, for example:
+Explorer で `README.md` をクリックして開きます。
+プロジェクトを説明する行を追加しましょう。例えば次のようにします。
 
 ```markdown
 Bird counts from the spring survey at three sites: North Pond, Oak Woods, and Meadow.
 ```
 
-A white dot appears on the tab: the file has **unsaved changes**. Save with
-<kbd>Ctrl</kbd>+<kbd>S</kbd> (Windows/Linux) or <kbd>Cmd</kbd>+<kbd>S</kbd> (macOS).
+タブに白い点が現れます。これはファイルに**未保存の変更**があることを示します。
+<kbd>Ctrl</kbd>+<kbd>S</kbd>（Windows/Linux）または <kbd>Cmd</kbd>+<kbd>S</kbd>（macOS）で保存します。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Auto Save
+### 自動保存
 
-You can turn on **File > Auto Save** so you never forget to save. We recommend leaving it
-**off** for this lesson, so you always know when a file has changed.
+**File > Auto Save** をオンにすれば、保存し忘れることがなくなります。
+このレッスンでは、ファイルが変更されたタイミングが常にわかるように、**オフ**のままにしておくことをお勧めします。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Previewing Markdown
+## Markdown をプレビューする
 
-Markdown files are plain text with simple formatting marks (`#` for headings, `-` for lists).
-To see how a Markdown file will look, open it and click the **Open Preview to the Side** icon
-in the top-right corner of the editor, or press <kbd>Ctrl</kbd>+<kbd>K</kbd> then <kbd>V</kbd>
-(<kbd>Cmd</kbd>+<kbd>K</kbd> then <kbd>V</kbd> on macOS).
+Markdown ファイルは、簡単な書式記号（見出しには `#`、リストには `-`）を使ったプレーンテキストです。
+Markdown ファイルがどのように見えるかを確認するには、ファイルを開いてエディタの右上にある **Open Preview to the Side** アイコンをクリックするか、<kbd>Ctrl</kbd>+<kbd>K</kbd> に続けて <kbd>V</kbd> を押します
+（macOS では <kbd>Cmd</kbd>+<kbd>K</kbd> に続けて <kbd>V</kbd>）。
 
-![A Markdown file (left) and its preview (right).](fig/markdown-preview.png){alt='Screenshot of VS Code with README.md open twice, side by side. On the left is the plain text, starting with "# Field notes". On the right is the preview tab, where the same text appears as a large formatted heading "Field notes" followed by a paragraph.'}
+![Markdown ファイル（左）とそのプレビュー（右）](fig/markdown-preview.png){alt='README.md を左右に 2 つ並べて開いた VS Code のスクリーンショット。左側はプレーンテキストで、"# Field notes" で始まっている。右側はプレビューのタブで、同じテキストが大きく整形された見出し "Field notes" とそれに続く段落として表示されている。'}
 
-## The Command Palette
+## コマンドパレット
 
-Almost everything VS Code can do is available from the **Command Palette**. Open it with
-<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> (<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> on macOS)
-and start typing what you want, for example `preview` or `terminal`. If you forget a menu location
-or shortcut, the Command Palette is the place to look.
+VS Code でできることのほとんどは、**コマンドパレット**から利用できます。
+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>（macOS では <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>）で開き、やりたいことを入力し始めます。例えば `preview` や `terminal` です。
+メニューの場所やショートカットを忘れたら、コマンドパレットで探しましょう。
 
-![Searching the Command Palette for "word wrap". The keyboard shortcut is shown on the right.](fig/command-palette.png){alt='Screenshot of the Command Palette open at the top of the VS Code window with the text "word wrap" typed in. The first result, "View: Toggle Word Wrap", is highlighted and shows its keyboard shortcut, Option+Z.'}
+![コマンドパレットで "word wrap" を検索しているところ。キーボードショートカットが右側に表示されている。](fig/command-palette.png){alt='VS Code ウィンドウの上部にコマンドパレットが開き、"word wrap" と入力されているスクリーンショット。最初の結果 "View: Toggle Word Wrap" が強調表示され、そのキーボードショートカット Option+Z が表示されている。'}
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### The Command Palette depends on where you are
+### コマンドパレットは今いる場所によって変わります
 
-The Command Palette only lists commands that make sense for the part of the window that is
-currently active. For example, **View: Toggle Word Wrap** only appears when a text file is
-active in the editor, not when a Markdown preview is. If you can't find a command,
-click inside the file you want to work on and try again.
+コマンドパレットには、現在アクティブなウィンドウの部分で意味を持つコマンドだけが表示されます。
+例えば **View: Toggle Word Wrap** は、エディタでテキストファイルがアクティブなときだけ表示され、Markdown プレビューがアクティブなときは表示されません。
+コマンドが見つからないときは、作業したいファイルの中をクリックしてから、もう一度試してください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## The integrated terminal
+## 統合ターミナル
 
-VS Code has a **terminal** built in, already opened in your workspace folder. Open it with
-**View > Terminal** (or <kbd>Ctrl</kbd>+<kbd>`</kbd>). You do not need to know any terminal commands
-for this lesson, but the agent will sometimes run commands, and it helps to know where they run.
+VS Code には**ターミナル**が組み込まれており、すでにワークスペースフォルダで開かれています。
+**View > Terminal**（または <kbd>Ctrl</kbd>+<kbd>`</kbd>）で開きます。
+このレッスンでは、ターミナルのコマンドを知っている必要はありませんが、エージェントがときどきコマンドを実行するので、それがどこで実行されるかを知っておくと役に立ちます。
 
-Try this command, which lists the files in the folder:
+フォルダ内のファイルを一覧表示する次のコマンドを試してみましょう。
 
 ```bash
 ls
@@ -126,50 +123,51 @@ README.md  notes.md  observations.csv
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Find your way around
+## 使い方に慣れよう
 
-1. Open `observations.csv`. How many columns does it have, and what are they called?
-2. Use the **Search** view (magnifying glass in the Activity Bar) to find every line that mentions `Mallard`. How many are there?
-3. Use the Command Palette to find the command that toggles **Word Wrap**. What is its keyboard shortcut on your computer?
+1. `observations.csv` を開きます。列はいくつあり、何という名前ですか？
+2. **Search** ビュー（アクティビティバーの虫眼鏡）を使って、`Mallard` に言及しているすべての行を探します。いくつありますか？
+3. コマンドパレットを使って、**Word Wrap** を切り替えるコマンドを探します。あなたのコンピュータでのキーボードショートカットは何ですか？
 
 :::::::::::::::::::::::: solution
 
-1. Five columns: `date`, `site`, `species`, `count`, `observer`.
-2. Search finds `Mallard` on 4 lines in `observations.csv` (and a mention of "mallards" in `notes.md`, because search ignores upper/lower case by default).
-3. Search the Command Palette for `word wrap` and find **View: Toggle Word Wrap**. The shortcut is shown on the right (usually <kbd>Alt</kbd>+<kbd>Z</kbd>, or <kbd>Option</kbd>+<kbd>Z</kbd> on macOS). If the command doesn't appear, click inside `observations.csv` first: it is only listed when a text file is active.
+1. 5 列で、`date`、`site`、`species`、`count`、`observer` です。
+2. 検索すると、`observations.csv` の 4 行で `Mallard` が見つかります（さらに `notes.md` に "mallards" という記述があります。検索は既定で大文字と小文字を区別しないためです）。
+3. コマンドパレットで `word wrap` を検索し、**View: Toggle Word Wrap** を見つけます。ショートカットは右側に表示されます（通常は <kbd>Alt</kbd>+<kbd>Z</kbd>、macOS では <kbd>Option</kbd>+<kbd>Z</kbd>）。コマンドが表示されない場合は、先に `observations.csv` の中をクリックしてください。テキストファイルがアクティブなときだけ表示されます。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## What's wrong with this data?
+## このデータの何が問題？
 
-Look through `observations.csv` and `notes.md` yourself for two minutes.
-Write down any problems you can spot in the data. We will compare your list with
-the agent's later.
+`observations.csv` と `notes.md` を、2 分間自分の目で見てください。
+データの問題点を見つけたら書き留めましょう。
+そのリストは、後でエージェントのものと比べます。
 
 :::::::::::::::::::::::: solution
 
-Some of the problems (there are more):
+問題の一部です（まだほかにもあります）。
 
-- dates in three different formats,
-- the same species spelled differently (`blue jay`, `American Robbin`, `Red winged Blackbird`),
-- a site name in lower case (`north pond`),
-- a duplicated row (Mallard on 2026-04-09),
-- a blank count, a count written as a word (`two`), and a negative count (`-3`).
+- 日付が 3 種類の形式で書かれている
+- 同じ種の綴りが異なる（`blue jay`、`American Robbin`、`Red winged Blackbird`）
+- 小文字で書かれた地点名（`north pond`）
+- 重複した行（2026-04-09 の Mallard）
+- 空欄の個体数、単語で書かれた個体数（`two`）、負の個体数（`-3`）
 
-Keep your list. In a later episode you will see whether the agent finds the same things.
+リストは取っておいてください。
+後のエピソードで、エージェントが同じものを見つけるかどうかを確かめます。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Open a whole folder in VS Code; that folder is your workspace.
-- The Activity Bar switches between Explorer, Search, Source Control, and Extensions.
-- Unsaved files show a dot on their tab; save with Ctrl/Cmd+S.
-- The Command Palette (Ctrl/Cmd+Shift+P) finds any command.
-- The integrated terminal runs commands inside your workspace folder.
+- VS Code ではフォルダ全体を開きます。そのフォルダがワークスペースです。
+- アクティビティバーで、Explorer、Search、Source Control、Extensions を切り替えます。
+- 未保存のファイルはタブに点が表示されます。Ctrl/Cmd+S で保存します。
+- コマンドパレット（Ctrl/Cmd+Shift+P）で、あらゆるコマンドを見つけられます。
+- 統合ターミナルは、ワークスペースフォルダの中でコマンドを実行します。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
