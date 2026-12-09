@@ -1,190 +1,182 @@
 ---
-title: 'Bonus: dev containers'
+title: 'ボーナス：開発コンテナ'
 teaching: 25
 exercises: 20
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How can I give everyone on a project the same tools, without installing them on each computer?
-- How can I limit what an AI agent can reach on my computer?
-- What are a dev container, a container image, and a `Dockerfile`?
+- 各コンピュータにインストールせずに、プロジェクトの全員に同じツールを提供するにはどうすればよいですか？
+- AI エージェントがコンピュータ上でアクセスできる範囲を制限するにはどうすればよいですか？
+- 開発コンテナ、コンテナイメージ、`Dockerfile` とは何ですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain what a dev container is and why it is useful when working with an AI agent.
-- Create a dev container configuration with VS Code, and add Claude Code to it.
-- Use Claude Code to write a `Dockerfile` that installs the software a project needs, and review it.
-- Reopen a project in a dev container, and rebuild it after changing the `Dockerfile`.
-- Describe what a dev container does and does not protect.
+- 開発コンテナとは何か、AI エージェントと作業するときになぜ役立つのかを説明する
+- VS Code で開発コンテナの設定を作成し、Claude Code を追加する
+- Claude Code を使って、プロジェクトに必要なソフトウェアをインストールする `Dockerfile` を書かせ、それをレビューする
+- 開発コンテナでプロジェクトを開き直し、`Dockerfile` を変更したあとにリビルドする
+- 開発コンテナが何を保護し、何を保護しないかを説明する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### This episode is optional
+### このエピソードはオプションです
 
-This episode is not part of the half-day workshop. You can do it at the end if there is time, or
-on your own afterwards. It needs **Docker**, which is not in the main setup: see
-[Install Docker](#install-docker) below.
+このエピソードは、半日のワークショップには含まれていません。
+時間があれば最後に取り組むか、後で自分で取り組んでください。
+メインのセットアップに含まれていない **Docker** が必要です。下の[Docker のインストール](#install-docker)を参照してください。
 
-This episode only shows what you need to use containers from VS Code. For a full introduction, see
-the Carpentries lesson
-[Reproducible Computational Environments Using Containers](https://carpentries-incubator.github.io/docker-introduction/).
+このエピソードでは、VS Code からコンテナを使うために必要なことだけを紹介します。
+本格的な入門としては、Carpentries のレッスン
+[Reproducible Computational Environments Using Containers](https://carpentries-incubator.github.io/docker-introduction/)
+を参照してください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Why use a container?
+## なぜコンテナを使うのか？
 
-So far, Claude Code has worked directly on your computer. That raises two problems.
+ここまでは、Claude Code はあなたのコンピュータ上で直接作業してきました。
+そこには 2 つの問題があります。
 
-1. **"It works on my computer."** Your project may need extra programs, and the right
-   versions of them. Each collaborator has to install them, and each computer ends up a little
-   different. The agent has the same problem: it can only use the programs installed where it runs.
-2. **The agent can reach more than your project.** When the agent runs a command, it runs with
-   your user account, so a mistaken command could in principle read or change files anywhere in your
-   home folder.
+1. **「私のコンピュータでは動くのに」問題。** プロジェクトには追加のプログラムが必要で、しかも適切なバージョンが必要かもしれません。
+   共同作業者はそれぞれそれらをインストールしなければならず、結果としてコンピュータごとに少しずつ環境が違ってしまいます。
+   エージェントにも同じ問題があります。エージェントは、自分が動いている場所にインストールされているプログラムしか使えません。
+2. **エージェントはプロジェクト以外にもアクセスできます。** エージェントがコマンドを実行するとき、それはあなたのユーザーアカウントで実行されるので、間違ったコマンドがホームフォルダのどこにあるファイルでも、原理的には読んだり変更したりできてしまいます。
 
-A **container** helps with both. A container is like a lightweight, separate computer running
-inside your own. It has its own operating system (usually Linux) and its own programs, and it can
-only see the folders you choose to share with it.
+**コンテナ**は、この両方に役立ちます。
+コンテナは、あなた自身のコンピュータの中で動く、軽量で独立したコンピュータのようなものです。
+独自のオペレーティングシステム（通常は Linux）と独自のプログラムを持ち、あなたが共有することを選んだフォルダだけを見ることができます。
 
-Three words to know:
+知っておくべき 3 つの用語があります。
 
-- A **`Dockerfile`** is a text file with the recipe for building a container: which operating
-  system to start from and which programs to install.
-- An **image** is what you get when you build a `Dockerfile`: a ready-made, saved environment.
-- A **container** is a running copy of an image. You can throw it away and start a fresh one at any time.
+- **`Dockerfile`** は、コンテナを構築するためのレシピが書かれたテキストファイルです。どのオペレーティングシステムから始めて、どのプログラムをインストールするかが書かれています。
+- **イメージ**は、`Dockerfile` をビルドして得られるもので、すぐに使える、保存された環境です。
+- **コンテナ**は、イメージの実行中のコピーです。いつでも捨てて、新しいものを始められます。
 
-A **dev container** ("development container") is a container that VS Code opens your project in.
-The VS Code window looks the same as before, but the terminal, the extensions, and Claude Code all run
-*inside* the container. The instructions for building it live in your project, in a folder called
-`.devcontainer`, so they are tracked by git and shared with everyone who works on the project.
+**開発コンテナ**（"development container"）は、VS Code があなたのプロジェクトを開くコンテナです。
+VS Code のウィンドウは以前と同じように見えますが、ターミナル、拡張機能、Claude Code はすべてコンテナの*内側*で動きます。
+その構築方法の指示は、プロジェクト内の `.devcontainer` というフォルダにあるので、git で追跡され、プロジェクトに関わるすべての人と共有されます。
 
-## Install Docker
+## Docker のインストール {#install-docker}
 
-To build and run containers you need a container engine. The one VS Code supports officially is
-**Docker**.
+コンテナを構築して実行するには、コンテナエンジンが必要です。
+VS Code が公式にサポートしているのは **Docker** です。
 
-- **Windows and macOS:** install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
-  On Windows, Docker Desktop uses WSL 2. Accept this when the installer offers it.
-- **Linux:** install [Docker Engine](https://docs.docker.com/engine/install/) for your distribution.
+- **Windows と macOS：** [Docker Desktop](https://www.docker.com/products/docker-desktop/) をインストールします。
+  Windows では、Docker Desktop は WSL 2 を使います。インストーラーが提案したら受け入れてください。
+- **Linux：** お使いのディストリビューション向けに [Docker Engine](https://docs.docker.com/engine/install/) をインストールします。
 
-Start Docker before you continue. Then check that it works by running this in a terminal:
+先に進む前に Docker を起動してください。
+そのあと、ターミナルで次を実行して、動作することを確認します。
 
 ```bash
 docker run --rm hello-world
 ```
 
-You should see a message beginning `Hello from Docker!`.
+`Hello from Docker!` で始まるメッセージが表示されるはずです。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Docker Desktop licences
+### Docker Desktop のライセンス
 
-Docker Desktop is free for personal use, education, non-commercial open-source projects, and small
-businesses. Larger organisations need a paid subscription. If that applies to you, ask your IT
-department which container tool to use. Alternatives such as Podman can work with dev containers,
-but VS Code does not officially support them.
+Docker Desktop は、個人利用、教育、非商用のオープンソースプロジェクト、小規模な企業では無料です。
+より大きな組織では、有料のサブスクリプションが必要です。
+該当する場合は、どのコンテナツールを使うべきか、IT 部門に尋ねてください。
+Podman のような代替ツールも開発コンテナで動作することがありますが、VS Code は公式にはサポートしていません。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Next, install the **Dev Containers** extension in VS Code. In the Extensions view, search for
-**Dev Containers** and check that the publisher is **Microsoft** (the extension ID is
-`ms-vscode-remote.remote-containers`).
+次に、VS Code に **Dev Containers** 拡張機能をインストールします。
+Extensions ビューで **Dev Containers** を検索し、発行元が **Microsoft** であることを確認します（拡張機能 ID は `ms-vscode-remote.remote-containers` です）。
 
-## Start from a clean state
+## クリーンな状態から始める
 
-As always before a change, make sure that the Source Control view shows no uncommitted changes
-in your `field-notes` project.
+変更の前にはいつもそうするように、`field-notes` プロジェクトのソース管理ビューに、コミットされていない変更がないことを確認してください。
 
-## Create the configuration
+## 設定を作成する
 
-A dev container is described by a file called `devcontainer.json` in a folder called
-`.devcontainer`. You don't need to write it yourself: VS Code can create it from a template.
+開発コンテナは、`.devcontainer` というフォルダにある `devcontainer.json` というファイルで記述されます。
+自分で書く必要はありません。VS Code がテンプレートから作成できます。
 
-1. Open the Command Palette and run **Dev Containers: Add Dev Container Configuration Files...**.
-2. Choose **Add configuration to workspace**, so that the configuration is saved in your project
-   and can be committed.
-3. Type `ubuntu` and choose the **Ubuntu** template, published by `devcontainers`.
-4. For the Ubuntu version, accept the default.
-5. VS Code offers a long list of **features**: ready-made add-ons for the container. Don't
-   choose any; click **OK**.
-6. Don't choose any optional files; click **OK** again.
+1. コマンドパレットを開き、**Dev Containers: Add Dev Container Configuration Files...** を実行します。
+2. 設定がプロジェクトに保存され、コミットできるように、**Add configuration to workspace** を選びます。
+3. `ubuntu` と入力し、`devcontainers` が公開している **Ubuntu** テンプレートを選びます。
+4. Ubuntu のバージョンは、既定のままにします。
+5. VS Code は、コンテナ用のすぐに使えるアドオンである**フィーチャー（features）**の長い一覧を表示します。
+   何も選ばずに **OK** をクリックします。
+6. オプションのファイルも何も選ばずに、もう一度 **OK** をクリックします。
 
-![Choosing the Ubuntu template.](fig/devcontainer-wizard-template.png){alt='Screenshot of the Add Dev Container Configuration Files menu with "ubuntu" typed in the search box. The result "Ubuntu, devcontainers: A simple Ubuntu container with Git and other common utilities installed" is outlined in orange.'}
+![Ubuntu テンプレートを選ぶ。](fig/devcontainer-wizard-template.png){alt='Add Dev Container Configuration Files メニューのスクリーンショット。検索ボックスに "ubuntu" と入力されている。結果の "Ubuntu, devcontainers: A simple Ubuntu container with Git and other common utilities installed" がオレンジで囲まれている。'}
 
 ::::::::::::::::::::::::::::::::::::: caution
 
-### Features are like extensions
+### フィーチャーは拡張機能に似ています
 
-Anyone can publish a feature, and many have similar names: searching the list for "claude" finds
-more than ten "Claude Code" features from different publishers. As with extensions, only add
-features from publishers you trust.
+フィーチャーは誰でも公開でき、似た名前のものが多数あります。
+一覧で "claude" を検索すると、異なる発行元の "Claude Code" フィーチャーが 10 個以上見つかります。
+拡張機能と同じように、信頼できる発行元のフィーチャーだけを追加してください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-VS Code creates `.devcontainer/devcontainer.json` and opens it. Most of the file is comments
-(lines starting with `//`) describing options you could add. The two lines that matter are:
+VS Code は `.devcontainer/devcontainer.json` を作成して開きます。
+ファイルの大部分は、追加できるオプションを説明するコメント（`//` で始まる行）です。
+重要なのは次の 2 行です。
 
-- `"name"`: the name VS Code shows for the container (`Ubuntu`).
-- `"image"`: the ready-made **image** to start from. Microsoft's `devcontainers/base` images come
-  with git and an ordinary user account called `vscode`. The part after the colon is a **tag**
-  that picks the version of Ubuntu.
+- `"name"`：VS Code がコンテナに表示する名前（`Ubuntu`）。
+- `"image"`：出発点となる、すぐに使える**イメージ**。Microsoft の `devcontainers/base` イメージには、git と、`vscode` という名前の普通のユーザーアカウントが含まれています。コロンの後ろの部分は、Ubuntu のバージョンを選ぶ**タグ**です。
 
-## Add Claude Code to the container
+## コンテナに Claude Code を追加する
 
-Extensions that you installed on your computer don't automatically run inside a container, so
-you need to tell VS Code to install Claude Code there too.
+自分のコンピュータにインストールした拡張機能は、自動的にはコンテナの中では動かないので、Claude Code もそこにインストールするよう VS Code に伝える必要があります。
 
-1. Open the Extensions view and find **Claude Code for VS Code** (you installed it in an earlier
-   episode).
-2. Right-click it and choose **Add to devcontainer.json**.
-3. Save `devcontainer.json`.
+1. Extensions ビューを開き、**Claude Code for VS Code** を見つけます（前のエピソードでインストールしたものです）。
+2. 右クリックして **Add to devcontainer.json** を選びます。
+3. `devcontainer.json` を保存します。
 
-![Right-click an extension to add it to the dev container configuration.](fig/devcontainer-add-extension.png){alt='Screenshot of the Extensions view with Claude Code for VS Code by Anthropic. Its right-click menu is open, and the item "Add to devcontainer.json" is outlined in orange. The new devcontainer.json is open in the editor beside it.'}
+![拡張機能を右クリックして、開発コンテナの設定に追加する。](fig/devcontainer-add-extension.png){alt='Anthropic による Claude Code for VS Code が表示された Extensions ビューのスクリーンショット。右クリックメニューが開いており、項目 "Add to devcontainer.json" がオレンジで囲まれている。その隣のエディタには、新しい devcontainer.json が開いている。'}
 
-VS Code adds a `"customizations"` section that lists `anthropic.claude-code`. Commit the new
-file, with a message such as `Add dev container configuration`.
+VS Code は、`anthropic.claude-code` を列挙した `"customizations"` セクションを追加します。
+新しいファイルを、`Add dev container configuration` のようなメッセージを付けてコミットします。
 
-## Install your project's software with a Dockerfile
+## Dockerfile でプロジェクトのソフトウェアをインストールする
 
-Our project is a CSV file and some Markdown notes. A useful tool for that is
-[csvkit](https://csvkit.readthedocs.io/), a set of commands for working with CSV files, such as
-`csvstat` (summary statistics for each column) and `csvlook` (show a CSV file as a table).
-There is no reliable ready-made feature for it, and a real research project usually needs its
-own mix of software anyway. The standard way to install it is a **`Dockerfile`**: a recipe that
-starts from an image and adds the programs your project needs.
+私たちのプロジェクトは、CSV ファイルといくつかの Markdown ノートです。
+そのために便利なツールが [csvkit](https://csvkit.readthedocs.io/) で、`csvstat`（各列の要約統計量）や `csvlook`（CSV ファイルを表として表示する）など、CSV ファイルを扱うコマンドのセットです。
+それ用の、信頼できるすぐに使えるフィーチャーはありませんし、実際の研究プロジェクトでは、いずれにしてもそのプロジェクト独自のソフトウェアの組み合わせが必要になるのが普通です。
+それをインストールする標準的な方法は **`Dockerfile`** です。イメージから始めて、プロジェクトが必要とするプログラムを追加するレシピです。
 
-This is a good job for the agent. Make sure Claude Code is in **Manual** mode and ask:
+これはエージェントに向いた仕事です。
+Claude Code が **Manual** モードであることを確認して、次のように依頼します。
 
 ```text
 Add a Dockerfile to .devcontainer that installs csvkit, and make devcontainer.json use it.
 ```
 
-Claude treats files in `.devcontainer` as **sensitive**, because they control what runs on your
-computer, so it asks before writing each one, even in modes that normally don't ask. Read each
-proposed change before you approve it.
+Claude は `.devcontainer` 内のファイルを**機密性のあるもの**として扱います。コンピュータ上で何が実行されるかを制御するからです。
+そのため、通常は確認しないモードでも、各ファイルを書き込む前に確認を求めます。
+承認する前に、提案された各変更を読んでください。
 
-![Claude asks before creating the Dockerfile and warns that it is a sensitive file (orange). The proposed file is shown in the editor (blue).](fig/devcontainer-claude-dockerfile.png){alt='Screenshot of VS Code. The editor shows the proposed new Dockerfile, outlined in blue: FROM mcr.microsoft.com/devcontainers/base:resolute, a comment, and a RUN apt-get command that installs csvkit. In the Claude Code panel, outlined in orange, Claude asks "Allow write to Dockerfile?", with the warning "This is a sensitive file." and the options Yes, Yes allow all edits and deletes this session, No, and Tell Claude what to do instead.'}
+![Claude は Dockerfile を作成する前に確認を求め、機密性のあるファイルであると警告している（オレンジ）。提案されたファイルがエディタに表示されている（青）。](fig/devcontainer-claude-dockerfile.png){alt='VS Code のスクリーンショット。エディタには、青で囲まれた、提案された新しい Dockerfile が表示されている。FROM mcr.microsoft.com/devcontainers/base:resolute、コメント、csvkit をインストールする RUN apt-get コマンド。オレンジで囲まれた Claude Code パネルでは、Claude が "Allow write to Dockerfile?" と尋ね、"This is a sensitive file." という警告と、Yes、Yes allow all edits and deletes this session、No、Tell Claude what to do instead の選択肢が表示されている。'}
 
-![Claude then proposes to replace the "image" line in devcontainer.json with a "build" section that uses the Dockerfile (blue).](fig/devcontainer-claude-json.png){alt='Screenshot of a diff of devcontainer.json. Outlined in blue, the lines with the comment and "image": "mcr.microsoft.com/devcontainers/base:resolute" are removed, and lines with "build": { "dockerfile": "Dockerfile" } are added. The Claude Code panel, outlined in orange, asks "Make this edit to devcontainer.json?" and warns "This is a sensitive file."'}
+![続いて Claude は、devcontainer.json の "image" の行を、Dockerfile を使う "build" セクションに置き換えることを提案する（青）。](fig/devcontainer-claude-json.png){alt='devcontainer.json の差分のスクリーンショット。青で囲まれた部分で、コメントと "image": "mcr.microsoft.com/devcontainers/base:resolute" の行が削除され、"build": { "dockerfile": "Dockerfile" } の行が追加されている。オレンジで囲まれた Claude Code パネルは "Make this edit to devcontainer.json?" と尋ね、"This is a sensitive file." と警告している。'}
 
 ::::::::::::::::::::::::::::::::::::: checklist
 
-### Check before you approve
+### 承認する前に確認すること
 
-- The `Dockerfile` starts `FROM` the same image that `devcontainer.json` used.
-- It installs csvkit, and nothing you didn't ask for.
-- In `devcontainer.json`, only the `"image"` line (and its comment) is replaced, by a `"build"`
-  section. The Claude Code extension is still listed.
-- Neither file contains an API key, password, or other secret.
+- `Dockerfile` が、`devcontainer.json` で使っていたのと同じイメージを `FROM` で指定して始まっている。
+- csvkit をインストールしており、頼んでいないものは何もインストールしていない。
+- `devcontainer.json` では、`"image"` の行（とそのコメント）だけが `"build"` セクションに置き換えられている。Claude Code 拡張機能は引き続き列挙されている。
+- どちらのファイルにも、API キー、パスワード、その他の秘密情報が含まれていない。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-The result should look like this. Comments and small details may differ.
+結果は次のようになるはずです。
+コメントや細部は異なる場合があります。
 
 ```dockerfile
 FROM mcr.microsoft.com/devcontainers/base:resolute
@@ -197,23 +189,20 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 ```
 
-Line by line:
+1 行ずつ見てみましょう。
 
-- `FROM` names the image to start from: the same one the template used.
-- `RUN` runs a command while the image is being built. `apt-get` is Ubuntu's package manager.
-  The command updates its list of packages, installs `csvkit` without asking any questions
-  (`DEBIAN_FRONTEND=noninteractive`, `-y`), and then deletes the downloaded files so that the image
-  stays small. The `\` at the end of a line continues the command on the next line.
+- `FROM` は、出発点となるイメージを指定します。テンプレートが使っていたものと同じです。
+- `RUN` は、イメージのビルド中にコマンドを実行します。`apt-get` は Ubuntu のパッケージマネージャーです。
+  このコマンドは、パッケージの一覧を更新し、何も質問されないように（`DEBIAN_FRONTEND=noninteractive`、`-y`）`csvkit` をインストールし、イメージが小さく保たれるように、ダウンロードしたファイルを削除します。
+  行末の `\` は、コマンドが次の行に続くことを表します。
 
-In `devcontainer.json`, the `"build"` section tells VS Code to build the image from the
-`Dockerfile` in the same folder, instead of using the ready-made image directly.
+`devcontainer.json` の `"build"` セクションは、ビルド済みのイメージを直接使う代わりに、同じフォルダにある `Dockerfile` からイメージをビルドするよう VS Code に伝えます。
 
 ::::::::::::::::::::::::::::::::::::: spoiler
 
-### Backup: copy and paste
+### バックアップ：コピー＆ペースト
 
-If Claude's version looks different from the description above, or the container doesn't build in
-the next step, reject or undo the changes and use these files instead.
+Claude のバージョンが上の説明と違っていたり、次のステップでコンテナがビルドできなかったりした場合は、変更を却下するか元に戻して、代わりにこれらのファイルを使ってください。
 
 `.devcontainer/Dockerfile`:
 
@@ -248,197 +237,186 @@ RUN apt-get update \
 
 ::::::::::::::::::::::::::::::::::::: caution
 
-### No secrets in `.devcontainer`
+### `.devcontainer` に秘密情報を入れない
 
-The `.devcontainer` folder is part of your project and will be committed and shared, so never put
-an API key or password in `Dockerfile` or `devcontainer.json`.
+`.devcontainer` フォルダはプロジェクトの一部で、コミットされて共有されるので、`Dockerfile` や `devcontainer.json` に API キーやパスワードを決して書かないでください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Commit both files with a message that records who did what, such as
-`Install csvkit with a Dockerfile (written by Claude Code, reviewed by me)`.
+誰が何をしたかを記録したメッセージ、例えば
+`Install csvkit with a Dockerfile (written by Claude Code, reviewed by me)`
+を付けて、両方のファイルをコミットします。
 
-## Reopen the project in the container
+## コンテナでプロジェクトを開き直す
 
-Open the Command Palette and run **Dev Containers: Reopen in Container**. VS Code may also
-offer this in a notification, since it has noticed the `.devcontainer` folder.
+コマンドパレットを開き、**Dev Containers: Reopen in Container** を実行します。
+VS Code は `.devcontainer` フォルダに気づくので、通知でもこれを提案することがあります。
 
-![VS Code notices the dev container configuration and offers to reopen the folder in a container.](fig/devcontainer-reopen.png){alt='Screenshot of VS Code with the field-notes folder open, including a .devcontainer folder. A notification at the bottom right says "Folder contains a Dev Container configuration file. Reopen folder to develop in a container", with the button Reopen in Container outlined in orange, and Don’t Show Again.'}
+![VS Code が開発コンテナの設定に気づき、コンテナでフォルダを開き直すことを提案する。](fig/devcontainer-reopen.png){alt='.devcontainer フォルダを含む field-notes フォルダを開いた VS Code のスクリーンショット。右下の通知には "Folder contains a Dev Container configuration file. Reopen folder to develop in a container" と表示され、Reopen in Container ボタンがオレンジで囲まれ、Don’t Show Again ボタンもある。'}
 
-The first time, this takes a few minutes: Docker downloads the base image, runs the steps in your
-`Dockerfile`, and VS Code installs its server and the Claude Code extension in the container.
-Click **show log** in the notification if you want to watch. Next time it starts much faster, because
-the image is saved. This is also the real test of the `Dockerfile`: if a step fails, the log
-shows which one.
+初回は数分かかります。
+Docker がベースイメージをダウンロードし、`Dockerfile` のステップを実行し、VS Code がそのサーバーと Claude Code 拡張機能をコンテナにインストールします。
+様子を見たい場合は、通知の **show log** をクリックしてください。
+イメージは保存されるので、次回からははるかに速く起動します。
+これは `Dockerfile` の本当のテストでもあります。ステップが失敗した場合は、ログにどのステップかが表示されます。
 
-When it is ready, the indicator at the bottom-left corner of the window shows
-**Dev Container: Ubuntu** (followed by the name of your Docker setup). The Explorer shows the same
-files as before: the project folder on your computer is **shared** with the container, not copied,
-so changes made in the container appear in your real files and in git.
+準備ができると、ウィンドウの左下隅のインジケーターに **Dev Container: Ubuntu**（その後に Docker 環境の名前が続きます）と表示されます。
+Explorer には以前と同じファイルが表示されます。
+あなたのコンピュータ上のプロジェクトフォルダは、コンテナにコピーされたのではなく**共有**されているので、コンテナ内で行った変更は、実際のファイルと git に反映されます。
 
-Open a terminal (**View > Terminal**) and try:
+ターミナルを開き（**View > Terminal**）、次を試してください。
 
 ```bash
 whoami
 csvlook observations.csv | head
 ```
 
-`whoami` prints `vscode`, the user inside the container. `csvlook` works, even though you never
-installed csvkit on your own computer.
+`whoami` は、コンテナ内のユーザーである `vscode` を表示します。
+自分のコンピュータに csvkit をインストールしたことがないのに、`csvlook` は動きます。
 
-![Working inside the container. The indicator (orange) shows where VS Code is connected, the terminal (blue) runs commands in the container, and Claude Code is in Manual mode (green).](fig/devcontainer-terminal.png){alt='Screenshot of VS Code connected to a dev container. The indicator at the bottom left, outlined in orange, reads "Dev Container: Ubuntu @ desktop-linux". In the terminal, outlined in blue, the command whoami prints vscode, and csvlook observations.csv shows the first rows of the data as a table. In the Claude Code panel on the right, the mode button reads Manual, outlined in green.'}
+![コンテナの中で作業しているところ。インジケーター（オレンジ）は VS Code の接続先を示し、ターミナル（青）はコンテナ内でコマンドを実行し、Claude Code は Manual モード（緑）になっている。](fig/devcontainer-terminal.png){alt='開発コンテナに接続した VS Code のスクリーンショット。左下のインジケーターはオレンジで囲まれ、"Dev Container: Ubuntu @ desktop-linux" と表示されている。青で囲まれたターミナルでは、コマンド whoami が vscode を表示し、csvlook observations.csv がデータの最初の数行を表として表示している。右側の Claude Code パネルでは、モードボタンが Manual と表示され、緑で囲まれている。'}
 
-## Connect Claude Code inside the container
+## コンテナの中で Claude Code に接続する {#connect-claude-code-inside-the-container}
 
-Claude Code inside the container can't see `~/.claude/settings.json` on your computer, so it
-needs the API key once more. In the container's terminal, run:
+コンテナ内の Claude Code は、あなたのコンピュータにある `~/.claude/settings.json` を見られないので、もう一度 API キーが必要です。
+コンテナのターミナルで、次を実行します。
 
 ```bash
 code ~/.claude/settings.json
 ```
 
-This opens a new, empty settings file *inside the container*. Paste in the same content as in
-[Setting up Claude Code](claude-code-setup.md#connect-claude-code-to-the-api-key), with your
-workshop key, and save. Then run **Developer: Reload Window** from the Command Palette.
+これで、コンテナの*内側*に、新しい空の設定ファイルが開きます。
+[Claude Code のセットアップ](claude-code-setup.md#connect-claude-code-to-the-api-key)と同じ内容を、ワークショップ用のキーとともに貼り付けて保存します。
+そのあと、コマンドパレットから **Developer: Reload Window** を実行します。
 
-![Opening Claude Code's settings file inside the container from the terminal (orange), and the line that gives it the API key (blue).](fig/devcontainer-settings.png){alt='Screenshot of VS Code. In the terminal, outlined in orange, the command code ~/.claude/settings.json has been run. The editor above shows settings.json with the line "apiKeyHelper": "echo sk-ant-PASTE-YOUR-WORKSHOP-KEY-HERE", outlined in blue.'}
+![ターミナルからコンテナ内の Claude Code の設定ファイルを開く（オレンジ）と、API キーを与える行（青）。](fig/devcontainer-settings.png){alt='VS Code のスクリーンショット。オレンジで囲まれたターミナルで、コマンド code ~/.claude/settings.json が実行されている。上のエディタには settings.json が表示され、青で囲まれた行 "apiKeyHelper": "echo sk-ant-PASTE-YOUR-WORKSHOP-KEY-HERE" がある。'}
 
-Open the Claude Code panel. As before, Claude Code asks you to trust the folder. Check that it is
-in **Manual** mode.
+Claude Code パネルを開きます。
+以前と同じように、Claude Code はフォルダを信頼するかどうかを尋ねます。
+**Manual** モードになっていることを確認してください。
 
-This settings file lives in the container, not in your project folder, so it can't be committed.
-It is also thrown away when the container is **rebuilt**, so you will need to repeat this step
-after a rebuild.
+この設定ファイルはプロジェクトフォルダではなくコンテナの中にあるので、コミットできません。
+また、コンテナを**リビルド**すると破棄されるため、リビルドのあとはこのステップを繰り返す必要があります。
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Let the agent use the new tools
+## エージェントに新しいツールを使わせる
 
-Ask Claude:
+Claude に次のように依頼します。
 
 ```text
 Use csvstat to summarise observations.csv. Which column has missing values?
 Don't change any files.
 ```
 
-Watch the command Claude asks to run, and read it before you allow it. Did Claude use
-`csvstat`? Does its answer agree with what you know about the data?
+Claude が実行しようとするコマンドを見て、許可する前に読んでください。
+Claude は `csvstat` を使いましたか？
+その答えは、あなたがデータについて知っていることと一致していますか？
 
 :::::::::::::::::::::::: solution
 
-Claude should ask to run something like `csvstat observations.csv`. csvstat reports, for each
-column, the data type, whether it has missing values, and the most common values. The `count`
-column has one missing value (the Canada Goose row that was "too far to count"), unless you have
-already changed it in an earlier episode. csvstat also reports `count` as **text**, not numbers,
-because one count is written as `two`. Because `csvstat` is a real program doing the counting,
-its numbers are more trustworthy than an agent's guess from reading the file.
+Claude は、`csvstat observations.csv` のようなコマンドの実行を求めるはずです。
+csvstat は、各列について、データ型、欠損値があるかどうか、最も多い値を報告します。
+前のエピソードですでに変更していない限り、`count` 列には欠損値が 1 つあります（"too far to count" だった Canada Goose の行です）。
+また、1 つの個体数が `two` と書かれているため、csvstat は `count` を数値ではなく**テキスト**として報告します。
+数えているのは本物のプログラムである `csvstat` なので、その数字は、ファイルを読んだエージェントの推測よりも信頼できます。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Add a tool and rebuild
+## ツールを追加してリビルドする
 
-When the project needs another program, add it to the `Dockerfile` and **rebuild** the
-container. Everyone else on the project gets the same program the next time they rebuild.
+プロジェクトに別のプログラムが必要になったら、それを `Dockerfile` に追加して、コンテナを**リビルド**します。
+プロジェクトのほかのメンバーも、次にリビルドしたときに同じプログラムを手に入れられます。
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Add pandoc
+## pandoc を追加する
 
-[Pandoc](https://pandoc.org/) converts documents between formats, for example from Markdown to HTML.
+[Pandoc](https://pandoc.org/) は、Markdown から HTML など、文書の形式を変換します。
 
-1. Ask Claude to install pandoc as well, for example: `Also install pandoc in the Dockerfile.`
-   Review the change before you approve it.
-2. Run **Dev Containers: Rebuild Container** from the Command Palette.
-3. Rebuilding makes a fresh container, so give Claude Code the API key again, as in
-   [Connect Claude Code inside the container](#connect-claude-code-inside-the-container).
-4. In the terminal, check that `pandoc --version` works.
-5. Ask Claude to convert `notes.md` into `notes.html` with pandoc. Review the command, then open the
-   result in the editor.
-6. Commit the change to the `Dockerfile` with a helpful message. Should `notes.html` be
-   committed too?
+1. pandoc もインストールするよう Claude に頼みます。例えば、`Also install pandoc in the Dockerfile.` です。
+   承認する前に変更をレビューしてください。
+2. コマンドパレットから **Dev Containers: Rebuild Container** を実行します。
+3. リビルドすると新しいコンテナになるので、[コンテナの中で Claude Code に接続する](#connect-claude-code-inside-the-container)と同じように、もう一度 Claude Code に API キーを与えます。
+4. ターミナルで、`pandoc --version` が動くことを確認します。
+5. pandoc で `notes.md` を `notes.html` に変換するよう Claude に頼みます。コマンドをレビューしてから、結果をエディタで開きます。
+6. `Dockerfile` の変更を、わかりやすいメッセージを付けてコミットします。`notes.html` もコミットすべきでしょうか？
 
 :::::::::::::::::::::::: solution
 
-The `apt-get install` line should now include pandoc:
+`apt-get install` の行に pandoc が含まれるようになっているはずです。
 
 ```dockerfile
     && apt-get install -y --no-install-recommends csvkit pandoc \
 ```
 
-After the rebuild, `pandoc --version` prints the version number. Claude should propose a command
-like `pandoc notes.md -o notes.html`.
+リビルドのあと、`pandoc --version` はバージョン番号を表示します。
+Claude は、`pandoc notes.md -o notes.html` のようなコマンドを提案するはずです。
 
-Whether to commit `notes.html` is a judgement call: it can be regenerated from `notes.md` at any
-time, so many projects leave such generated files out of git. Either way, commit the `Dockerfile`
-change separately, so the history shows when and why pandoc was added.
+`notes.html` をコミットするかどうかは判断が分かれます。
+`notes.md` からいつでも再生成できるので、多くのプロジェクトは、このような生成ファイルを git に含めません。
+どちらの場合でも、`Dockerfile` の変更は別にコミットして、pandoc がいつ、なぜ追加されたかが履歴からわかるようにしましょう。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Using this for your own research
+## 自分の研究で使う
 
-The same steps work for any project:
+同じ手順は、どんなプロジェクトにも使えます。
 
-1. Run **Dev Containers: Add Dev Container Configuration Files...** and add Claude Code to the
-   configuration.
-2. Ask Claude to write a `Dockerfile` that installs what *your* project needs. Be specific about
-   the software and, when it matters, the versions: for example "R 4.5 with the tidyverse and
-   sf packages", or "Python 3.13 with pandas and the GDAL command-line tools".
-3. Review the changes, rebuild, and check that the software works in the container's terminal.
-4. Commit `.devcontainer`. Collaborators who open the project get the same environment, and so does
-   the agent.
+1. **Dev Containers: Add Dev Container Configuration Files...** を実行し、設定に Claude Code を追加します。
+2. *あなたの*プロジェクトが必要とするものをインストールする `Dockerfile` を書くよう、Claude に頼みます。
+   ソフトウェアと、重要な場合はバージョンを具体的に指定してください。例えば「R 4.5 と tidyverse および sf パッケージ」、「Python 3.13 と pandas および GDAL のコマンドラインツール」などです。
+3. 変更をレビューし、リビルドして、コンテナのターミナルでソフトウェアが動くことを確認します。
+4. `.devcontainer` をコミットします。プロジェクトを開いた共同作業者は同じ環境を手に入れ、エージェントも同じ環境を使います。
 
-As your list of dependencies grows, the `Dockerfile` becomes a record of exactly what your analysis
-needs, which also helps others reproduce your results.
+依存するものの一覧が増えるにつれて、`Dockerfile` はあなたの解析が必要とするものの正確な記録になり、ほかの人があなたの結果を再現するのにも役立ちます。
 
-## What a container does and doesn't protect
+## コンテナが保護するもの、しないもの
 
-A dev container is a useful **extra** layer of safety when working with an agent, but it is not a
-complete one.
+開発コンテナは、エージェントと作業するときの**追加の**安全層として役に立ちますが、完全なものではありません。
 
-| Inside the container, the agent… | |
+| コンテナの中で、エージェントは… | |
 |---|---|
-| **cannot** see your home folder, your other projects, or your files outside `field-notes` | ✅ |
-| **cannot** use programs on your computer that aren't installed in the container | ✅ |
-| **can** still change or delete files in your project folder, because the folder is shared | ⚠️ git is still your undo button |
-| **can** still use the internet | ⚠️ |
-| **can** read anything else inside the container, including the API key in its settings | ⚠️ |
+| ホームフォルダ、ほかのプロジェクト、`field-notes` の外にあるファイルを見る**ことはできません** | ✅ |
+| コンテナにインストールされていない、あなたのコンピュータ上のプログラムを使う**ことはできません** | ✅ |
+| プロジェクトフォルダが共有されているので、そのフォルダ内のファイルを変更したり削除したり**できてしまいます** | ⚠️ 元に戻すボタンは引き続き git です |
+| インターネットを使う**ことができます** | ⚠️ |
+| 設定にある API キーを含め、コンテナ内のほかのものは何でも読む**ことができます** | ⚠️ |
 
-So keep following the working cycle (commit, prompt, review, verify, commit), and keep secrets
-and restricted data out of the project and out of the container.
+ですから、作業サイクル（コミット、プロンプト、レビュー、検証、コミット）に従い続け、秘密情報や制限のあるデータをプロジェクトにもコンテナにも入れないようにしてください。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Going further
+### さらに先へ
 
-- Anthropic publishes a
-  [reference dev container for Claude Code](https://code.claude.com/docs/en/devcontainer)
-  that adds a **firewall** limiting which websites the container can reach. It is meant for
-  experienced users who want to let the agent work with fewer permission prompts.
-- To keep Claude Code's settings when the container is rebuilt, store them in a Docker
-  **volume**, as described in Anthropic's dev container documentation.
-- Dev containers also work in the cloud: GitHub Codespaces can build a container from the same
-  `.devcontainer` folder.
-- To learn more about images, `Dockerfile`s, and using containers in research, work through
-  [Reproducible Computational Environments Using Containers](https://carpentries-incubator.github.io/docker-introduction/),
-  especially the episode
-  [Creating Your Own Container Images](https://carpentries-incubator.github.io/docker-introduction/creating-container-images.html).
+- Anthropic は、
+  [Claude Code のリファレンス用開発コンテナ](https://code.claude.com/docs/en/devcontainer)
+  を公開しています。コンテナがアクセスできるウェブサイトを制限する**ファイアウォール**が追加されています。
+  許可の確認を減らしてエージェントに作業させたい経験者向けです。
+- コンテナをリビルドしても Claude Code の設定を保持するには、Anthropic の開発コンテナのドキュメントに書かれているように、Docker の**ボリューム**に保存します。
+- 開発コンテナはクラウドでも使えます。GitHub Codespaces は、同じ `.devcontainer` フォルダからコンテナをビルドできます。
+- イメージ、`Dockerfile`、研究でのコンテナの使い方についてさらに学ぶには、
+  [Reproducible Computational Environments Using Containers](https://carpentries-incubator.github.io/docker-introduction/)
+  に取り組んでください。特にエピソード
+  [Creating Your Own Container Images](https://carpentries-incubator.github.io/docker-introduction/creating-container-images.html)
+  がお勧めです。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Leaving the container
+## コンテナから出る
 
-To go back to working on your computer, click the indicator at the bottom-left corner and choose
-**Reopen Folder Locally**. Your files are unchanged, because they were your real files all along.
-The container's programs (csvkit, pandoc) are no longer available until you reopen it.
+自分のコンピュータでの作業に戻るには、左下隅のインジケーターをクリックして **Reopen Folder Locally** を選びます。
+ファイルは、最初からあなたの実際のファイルだったので、変わりません。
+コンテナ内のプログラム（csvkit、pandoc）は、再びコンテナを開くまで使えなくなります。
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- A dev container runs your project's tools, and the agent, in an isolated Linux environment defined by files in `.devcontainer`.
-- VS Code can create `devcontainer.json` from a template, and add extensions to it from the Extensions view.
-- A `Dockerfile` is the recipe for your project's software. The agent can write it, but review it, and rebuild the container to test it.
-- Commit `.devcontainer` so that collaborators get the same environment, but never put secrets in it.
-- A container limits what the agent can reach, but it can still change your project files, so keep using git.
+- 開発コンテナは、`.devcontainer` 内のファイルで定義された、隔離された Linux 環境で、プロジェクトのツールとエージェントを実行します。
+- VS Code は、テンプレートから `devcontainer.json` を作成でき、Extensions ビューから拡張機能を追加できます。
+- `Dockerfile` は、プロジェクトのソフトウェアのレシピです。エージェントに書かせることもできますが、レビューし、コンテナをリビルドしてテストしましょう。
+- `.devcontainer` をコミットして、共同作業者が同じ環境を手に入れられるようにしましょう。ただし、秘密情報は決して入れないでください。
+- コンテナはエージェントがアクセスできる範囲を制限しますが、プロジェクトのファイルは変更できてしまうので、git を使い続けましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::

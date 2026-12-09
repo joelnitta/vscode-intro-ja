@@ -1,60 +1,59 @@
 ---
-title: 'Setting up Claude Code'
+title: 'Claude Code のセットアップ'
 teaching: 15
 exercises: 10
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do I install the Claude Code extension and connect it to an API key?
-- How do I ask the agent something, and how do I control what it is allowed to do?
+- Claude Code 拡張機能をインストールして API キーに接続するにはどうすればよいですか？
+- エージェントに何かを尋ねるにはどうすればよいですか？また、エージェントに許可することをどう制御しますか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Install the Claude Code extension in VS Code.
-- Configure Claude Code to use the API key provided by the instructor, without putting the key in the project.
-- Open the Claude Code panel and send a first, read-only prompt.
-- Explain what the permission modes do and choose a safe one.
+- VS Code に Claude Code 拡張機能をインストールする
+- キーをプロジェクトに入れずに、講師から提供された API キーを使うよう Claude Code を設定する
+- Claude Code パネルを開き、最初の読み取り専用のプロンプトを送る
+- 許可モードが何をするかを説明し、安全なモードを選ぶ
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Install the extension
+## 拡張機能をインストールする
 
-1. Click the **Extensions** icon in the Activity Bar (four squares).
-2. Search for **Claude Code**.
-3. Check that the publisher is **Anthropic** (the extension ID is `anthropic.claude-code`), then click **Install**.
+1. アクティビティバーの **Extensions** アイコン（4 つの四角）をクリックします。
+2. **Claude Code** を検索します。
+3. 発行元が **Anthropic**（拡張機能 ID は `anthropic.claude-code`）であることを確認して、**Install** をクリックします。
 
-![Searching for "claude code" finds many extensions. The official one is published by Anthropic.](fig/extensions-claude-code.png){alt='Screenshot of the Extensions Marketplace search results for "claude code". The first result, "Claude Code for VS Code" by Anthropic with a verified badge, is outlined in green. Below it are several similar-looking extensions from other publishers, such as "Chat for Claude Code", "Claude Code Assistant" and "Claude Code YOLO".'}
+![「claude code」を検索すると多数の拡張機能が見つかる。公式のものは Anthropic が公開している。](fig/extensions-claude-code.png){alt='「claude code」の拡張機能マーケットプレイス検索結果のスクリーンショット。最初の結果である、認証バッジ付きの Anthropic による "Claude Code for VS Code" が緑で囲まれている。その下には、"Chat for Claude Code"、"Claude Code Assistant"、"Claude Code YOLO" など、ほかの発行元による似た名前の拡張機能がいくつか並んでいる。'}
 
 ::::::::::::::::::::::::::::::::::::: caution
 
-### Only install extensions you trust
+### 信頼できる拡張機能だけをインストールする
 
-Extensions run on your computer with the same access as VS Code itself. Anyone can publish
-one, and some copy the names of popular ones. Always check the publisher before you install.
+拡張機能は、VS Code 自体と同じアクセス権であなたのコンピュータ上で動作します。
+誰でも拡張機能を公開でき、人気のある拡張機能の名前をまねたものもあります。
+インストールする前に、必ず発行元を確認してください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Connect Claude Code to the API key
+## Claude Code を API キーに接続する {#connect-claude-code-to-the-api-key}
 
-Claude Code can sign in with a personal Claude account, but in this workshop we use an
-**API key** from your instructor instead. An API key is a long secret string beginning with
-`sk-ant-`. Anyone who has it can spend money on the account it belongs to, so **treat it like a
-password**.
+Claude Code は個人の Claude アカウントでサインインできますが、このワークショップでは、代わりに講師から提供された **API キー**を使います。
+API キーは `sk-ant-` で始まる長い秘密の文字列です。
+キーを持っている人は、そのキーが属するアカウントでお金を使えてしまうので、**パスワードと同じように扱ってください**。
 
-We store the key in a Claude Code settings file **in your home folder**, *not* in the project
-folder. That way it can never be accidentally committed to git or shared with your project.
+キーは、プロジェクトフォルダ*ではなく***ホームフォルダ**にある Claude Code の設定ファイルに保存します。
+こうすれば、誤って git にコミットしたり、プロジェクトと一緒に共有したりすることが決してありません。
 
-1. In VS Code, choose **File > Open File...** and go to your home folder.
-   Open the hidden folder `.claude` (create it if it doesn't exist) and create a file
-   called `settings.json` in it.
+1. VS Code で **File > Open File...** を選び、ホームフォルダに移動します。
+   隠しフォルダ `.claude` を開き（存在しない場合は作成します）、その中に `settings.json` というファイルを作成します。
 
    - macOS/Linux: `~/.claude/settings.json`
    - Windows: `C:\Users\<your-user-name>\.claude\settings.json`
 
-2. Paste in the following, replacing the placeholder with the key from your instructor:
+2. 次の内容を貼り付け、プレースホルダーを講師から受け取ったキーに置き換えます。
 
    ```json
    {
@@ -62,169 +61,166 @@ folder. That way it can never be accidentally committed to git or shared with yo
    }
    ```
 
-   `apiKeyHelper` is a command that Claude Code runs whenever it needs the key. Here the command
-   is simply `echo`, which prints the key. Keep the space between `echo` and the key, and the
-   double quotes around the whole command.
+   `apiKeyHelper` は、Claude Code がキーを必要とするたびに実行するコマンドです。
+   ここでのコマンドは、キーを出力する `echo` だけです。
+   `echo` とキーの間のスペース、およびコマンド全体を囲む二重引用符は、そのままにしてください。
 
-3. Save the file, and then quit and restart VS Code so that Claude Code picks up the setting.
+3. ファイルを保存し、VS Code を終了して再起動します。これで Claude Code が設定を読み込みます。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Hidden folders
+### 隠しフォルダ
 
-Folders whose names start with a dot, like `.claude`, are hidden by default.
-In the macOS file dialog press <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> to show them.
-In Windows File Explorer, choose **View > Show > Hidden items**.
-If the folder doesn't exist yet, you can create it in the VS Code terminal with `mkdir ~/.claude`.
+`.claude` のように名前がドットで始まるフォルダは、既定では隠されています。
+macOS のファイルダイアログでは <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>.</kbd> を押すと表示されます。
+Windows のエクスプローラーでは、**View > Show > Hidden items** を選びます。
+フォルダがまだ存在しない場合は、VS Code のターミナルで `mkdir ~/.claude` を実行して作成できます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: instructor
 
-These details change between extension versions. **Test the whole flow with the current extension
-before the workshop.**
+これらの詳細は拡張機能のバージョンによって変わります。
+**ワークショップの前に、最新の拡張機能で一連の流れ全体をテストしてください。**
 
-- Use `apiKeyHelper`, **not** `"env": {"ANTHROPIC_API_KEY": "..."}`. In testing with extension
-  2.1.339, the panel ignored a key set through `env`: Claude Code wants that kind of key approved
-  first, but the panel never asks, so learners just see "Not logged in · Please run /login".
-  `apiKeyHelper` needs no approval.
-- If the panel shows a sign-in screen or "Not logged in", check `settings.json` for typos (it must be
-  valid JSON, with `echo` followed by a space and the key), save it, and run
-  **Developer: Reload Window**.
-- A wrong or revoked key isn't reported straight away: Claude shows "Retrying in …" for a couple of
-  minutes before giving up with an error.
-- On the sign-in screen, the **"Anthropic Console"** option is a *browser* sign-in to an Anthropic
-  Console account. It is **not** the way to use a shared workshop key.
+- `"env": {"ANTHROPIC_API_KEY": "..."}` ではなく、`apiKeyHelper` を使ってください。
+  拡張機能 2.1.339 でのテストでは、パネルは `env` で設定されたキーを無視しました。
+  Claude Code はこの種のキーを先に承認するよう求めますが、パネルは承認を求めないため、学習者には "Not logged in · Please run /login" としか表示されません。
+  `apiKeyHelper` は承認が不要です。
+- パネルにサインイン画面や "Not logged in" と表示された場合は、`settings.json` に誤りがないか確認し（有効な JSON で、`echo` の後にスペースとキーが続いている必要があります）、保存して、**Developer: Reload Window** を実行してください。
+- 間違ったキーや失効したキーはすぐには報告されません。
+  Claude は数分間 "Retrying in …" と表示したあと、あきらめてエラーを表示します。
+- サインイン画面の **"Anthropic Console"** オプションは、Anthropic Console アカウントへの*ブラウザ*でのサインインです。
+  共有のワークショップ用キーを使う方法では**ありません**。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Open the Claude Code panel
+## Claude Code パネルを開く
 
-Open the Claude Code panel in one of these ways:
+次のいずれかの方法で Claude Code パネルを開きます。
 
-- click the **Spark** icon (✱) in the Activity Bar, or in the top-right corner of the editor when a file is open,
-- or open the Command Palette and run **Claude Code: Open in Side Bar**.
+- アクティビティバーにある、またはファイルを開いているときはエディタの右上にある **Spark** アイコン（✱）をクリックする
+- コマンドパレットを開いて **Claude Code: Open in Side Bar** を実行する
 
-At the bottom of the panel is the **prompt box** where you type requests. Claude Code works
-inside your **workspace folder** (`field-notes`).
+パネルの下部には、リクエストを入力する**プロンプトボックス**があります。
+Claude Code は**ワークスペースフォルダ**（`field-notes`）の中で動作します。
 
-### Trust the folder
+### フォルダを信頼する
 
-The first time you use Claude Code in a folder, it asks whether you trust that folder.
-Settings files inside a project can make Claude Code run programs, so it only starts once you
-say yes. This is our own sample project, so click **Trust folder**. (Notice that the
-highlighted default button is **Don't trust**: read dialogs like this before pressing
-<kbd>Enter</kbd>.)
+フォルダで初めて Claude Code を使うとき、そのフォルダを信頼するかどうかを尋ねられます。
+プロジェクト内の設定ファイルは Claude Code にプログラムを実行させることができるため、「はい」と答えるまで Claude Code は起動しません。
+これは私たち自身のサンプルプロジェクトなので、**Trust folder** をクリックします。
+（強調表示されている既定のボタンが **Don't trust** であることに注意してください。このようなダイアログは、<kbd>Enter</kbd> を押す前に読みましょう。）
 
-![Claude Code asks whether to trust the folder before starting.](fig/claude-trust-folder.png){alt='Screenshot of a dialog titled "Trust this folder in Claude Code?" showing the path to the field-notes folder. It explains that the folder settings can run programs on your computer. The buttons are Cancel, Trust folder, and a highlighted Don’t trust.'}
+![Claude Code は、起動する前にフォルダを信頼するかどうかを尋ねる。](fig/claude-trust-folder.png){alt='"Trust this folder in Claude Code?" というタイトルのダイアログのスクリーンショット。field-notes フォルダへのパスが表示されている。フォルダの設定がコンピュータ上でプログラムを実行できることが説明されている。ボタンは Cancel、Trust folder、強調表示された Don’t trust。'}
 
-### Switch to Manual mode
+### Manual モードに切り替える
 
-Claude Code has several **permission modes** that control how much it may do without asking you.
-Newer versions start in **Auto** mode, where Claude decides for itself which actions are safe.
-While you are learning, you want to see every change *before* it happens, so switch to
-**Manual**:
+Claude Code には、あなたに確認せずにどこまでできるかを制御する**許可モード**がいくつかあります。
+新しいバージョンは **Auto** モードで始まり、Claude がどの操作が安全かを自分で判断します。
+学習中は、すべての変更が*実行される前に*見えるほうがよいので、**Manual** に切り替えます。
 
-1. Click the mode button at the bottom right of the prompt box (it shows a ⚡ in Auto mode).
-2. Choose **Manual**. The button changes to a ✋.
+1. プロンプトボックスの右下にあるモードボタンをクリックします（Auto モードでは ⚡ が表示されています）。
+2. **Manual** を選びます。ボタンが ✋ に変わります。
 
-![The mode menu. Choose Manual while you are learning.](fig/claude-mode-menu.png){alt='Screenshot of the Claude Code panel. A notice says "Auto mode is now Claude Code’s default permission mode." Below it, a Mode menu lists Manual (asks before edits and most commands, outlined in green), Accept edits, Plan, and Auto (currently ticked). The mode button at the bottom right of the prompt box is outlined in orange.'}
+![モードメニュー。学習中は Manual を選ぶ。](fig/claude-mode-menu.png){alt='Claude Code パネルのスクリーンショット。"Auto mode is now Claude Code’s default permission mode." という通知が表示されている。その下の Mode メニューには、Manual（編集とほとんどのコマンドの前に確認する。緑で囲まれている）、Accept edits、Plan、Auto（現在チェックされている）が並んでいる。プロンプトボックスの右下のモードボタンはオレンジで囲まれている。'}
 
-## Your first prompt
+## 最初のプロンプト
 
-Start with something that only *reads*. Type this and press <kbd>Enter</kbd>:
+まずは、*読むだけ*のことから始めましょう。
+次のように入力して <kbd>Enter</kbd> を押します。
 
 ```text
 What files are in this folder, and what do you think this project is about?
 ```
 
-Claude will look at the files (you will see it reporting what it reads) and give you a summary.
-Nothing has been changed: check the Source Control view, which should still show no changes.
+Claude はファイルを調べ（何を読んでいるかが報告されます）、要約を返します。
+何も変更されていません。ソース管理ビューを確認すると、まだ変更がないはずです。
 
-![The end of Claude's answer. It has spotted problems in the data and suggests what to do next.](fig/claude-first-answer.png){alt='Screenshot of the Claude Code panel. The prompt "What files are in this folder, and what do you think this project is about?" is at the top. The end of the answer lists problems such as an unreliable count of -3 for Red-winged Blackbird, notes that the right value is unknown and someone should ask MS rather than guess, and offers to clean the CSV next.'}
+![Claude の回答の終わりの部分。データの問題点を見つけ、次にすべきことを提案している。](fig/claude-first-answer.png){alt='Claude Code パネルのスクリーンショット。上部にプロンプト "What files are in this folder, and what do you think this project is about?" がある。回答の終わりには、Red-winged Blackbird の個体数 -3 が信頼できないことなどの問題が列挙され、正しい値は不明なので推測せずに MS に尋ねるべきだと書かれ、次に CSV をクリーニングすることが提案されている。'}
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### The open file and your selection are shared
+### 開いているファイルと選択範囲は共有されます
 
-Claude Code automatically sees **which file you have open** and **any text you have selected**.
-That is handy ("explain the selected lines"), but remember it when a file contains something
-you don't want to send.
+Claude Code は、**どのファイルを開いているか**と**選択しているテキスト**を自動的に見ています。
+これは便利です（「選択した行を説明して」など）が、送りたくない内容がファイルに含まれているときは、このことを思い出してください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Permission modes: how much freedom does the agent get?
+## 許可モード：エージェントにどこまで自由を与えるか
 
-Before Claude edits a file or runs a command, it may need your **permission**. The current
-**mode** is shown by the button at the bottom right of the prompt box; click it (or press
-<kbd>Shift</kbd>+<kbd>Tab</kbd> in the prompt box) to change modes. The modes are:
+Claude がファイルを編集したりコマンドを実行したりする前に、あなたの**許可**が必要になることがあります。
+現在の**モード**はプロンプトボックスの右下のボタンに表示されます。
+モードを変更するには、このボタンをクリックします（またはプロンプトボックスで <kbd>Shift</kbd>+<kbd>Tab</kbd> を押します）。
+モードは次のとおりです。
 
-| Mode | What it does | When to use |
+| モード | 動作 | 使う場面 |
 |---|---|---|
-| **Manual** (✋) | Asks you before editing files and before most commands | **Use this today.** You see every change before it happens |
-| **Plan** | Only investigates and proposes a plan; makes no changes until you approve | Before larger tasks |
-| **Accept edits** | Edits and deletes files in your workspace without asking | Once you are experienced and your work is committed |
-| **Auto** (⚡) | Claude judges which actions are lower-risk and runs them, blocks the rest, and rarely asks | Experienced users. This is the default in newer versions |
+| **Manual**（✋） | ファイルの編集前と、ほとんどのコマンドの前に確認する | **今日はこれを使います。** すべての変更が実行される前に見られる |
+| **Plan** | 調査して計画を提案するだけで、承認するまで変更しない | 大きなタスクの前 |
+| **Accept edits** | ワークスペース内のファイルを、確認せずに編集・削除する | 慣れてきて、作業がコミットされているとき |
+| **Auto**（⚡） | Claude がリスクの低い操作を判断して実行し、残りはブロックして、ほとんど確認しない | 経験者向け。新しいバージョンでの既定 |
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Always start in Manual mode
+### 常に Manual モードで始める
 
-To make every new conversation start in Manual mode, open VS Code's Settings
-(<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>,</kbd>), search for **Claude Code initial permission mode**,
-and choose `manual`.
+新しい会話を常に Manual モードで始めるには、VS Code の設定（<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>,</kbd>）を開き、**Claude Code initial permission mode** を検索して、`manual` を選びます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-When Claude wants to run a command, it shows you the exact command and asks you to allow it.
-**Read the command before you click allow.** If you don't understand it, choose to deny it and ask
-Claude what it would do.
+Claude がコマンドを実行したいときは、そのコマンドそのものを表示して、許可するかどうかを尋ねます。
+**許可をクリックする前に、コマンドを読んでください。**
+理解できない場合は、拒否を選んで、そのコマンドが何をするのかを Claude に尋ねましょう。
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Ask, don't change
+## 尋ねるだけで、変更はしない
 
-Use read-only prompts to answer the following. Compare Claude's answers with what you found
-yourself in the earlier episode.
+読み取り専用のプロンプトを使って、次の質問に答えてください。
+Claude の答えを、前のエピソードで自分で見つけたものと比べましょう。
 
-1. How many observations are there for each site?
-2. What problems can you find in `observations.csv`? Please don't change anything.
+1. 地点ごとの観測数はいくつですか？
+2. `observations.csv` にはどんな問題が見つかりますか？何も変更しないでください。
 
-Did Claude find everything on your list? Did it find anything you missed? Did it get anything wrong?
+Claude はあなたのリストにあるものをすべて見つけましたか？
+あなたが見逃したものを見つけましたか？
+何か間違ったことを言いましたか？
 
 :::::::::::::::::::::::: solution
 
-Answers will vary, since the agent doesn't give exactly the same response every time. There are
-25 data rows: North Pond 10 (one of them written `north pond`), Oak Woods 9, Meadow 6.
-Claude usually finds the inconsistent dates, misspellings, duplicate row, blank count, `two`, and `-3`.
-Check its counts against the file: agents sometimes miscount, especially if they "eyeball"
-the file instead of running a command to count.
+エージェントは毎回まったく同じ応答をするわけではないので、答えは異なります。
+データ行は 25 行あり、North Pond が 10 行（うち 1 行は `north pond` と書かれています）、Oak Woods が 9 行、Meadow が 6 行です。
+Claude は通常、一貫しない日付、綴りの間違い、重複した行、空欄の個体数、`two`、`-3` を見つけます。
+Claude の数え上げは、ファイルと照らし合わせて確認してください。
+エージェントは、数えるコマンドを実行せずにファイルを「目視」で数えると、数え間違えることがあります。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## What does it cost?
+## いくらかかる？
 
-Type `/usage` in the prompt box. What does it show for your session so far?
+プロンプトボックスに `/usage` と入力します。
+これまでのセッションについて、何が表示されますか？
 
 :::::::::::::::::::::::: solution
 
-When you use an API key, `/usage` shows the cost and number of tokens used in the
-current session. Longer conversations and bigger files cost more, because more text is sent
-with every request. Starting a fresh conversation with `/clear` when you switch tasks keeps
-costs (and confusion) down.
+API キーを使っている場合、`/usage` には現在のセッションで使ったコストとトークン数が表示されます。
+リクエストのたびにより多くのテキストが送信されるため、会話が長いほど、ファイルが大きいほど、コストは高くなります。
+タスクを切り替えるときに `/clear` で新しい会話を始めると、コスト（と混乱）を抑えられます。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Install Claude Code from the Extensions view; check the publisher is Anthropic.
-- Store the API key in `~/.claude/settings.json`, never inside a project folder.
-- Open the panel with the Spark icon and start with read-only questions.
-- Claude sees the open file and your selected text.
-- Use Manual mode while learning, and read every command before allowing it.
+- Claude Code は Extensions ビューからインストールします。発行元が Anthropic であることを確認しましょう。
+- API キーは `~/.claude/settings.json` に保存し、プロジェクトフォルダの中には決して置かないでください。
+- パネルは Spark アイコンで開き、まずは読み取り専用の質問から始めましょう。
+- Claude は、開いているファイルと選択したテキストを見ています。
+- 学習中は Manual モードを使い、許可する前にすべてのコマンドを読みましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::

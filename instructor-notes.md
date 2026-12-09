@@ -1,114 +1,96 @@
 ---
-title: 'Instructor Notes'
+title: '講師用ノート'
 ---
 
-## Overview
+## 概要
 
-This half-day lesson (about 110 minutes of teaching plus 90 minutes of exercises) teaches novices to
-use the Claude Code extension in VS Code safely. The central habit is the working cycle
-**commit → prompt → review → verify → commit**, and git (through VS Code's Source Control view)
-is presented as the essential tool for tracking who did what and undoing agent changes.
+この半日のレッスン（約 110 分の講義と 90 分の演習）では、初心者が VS Code の Claude Code 拡張機能を安全に使えるようになることを目指します。
+中心となる習慣は、作業サイクル**コミット → プロンプト → レビュー → 検証 → コミット**です。
+git（VS Code のソース管理ビューを通して使います）は、誰が何をしたかを追跡し、エージェントの変更を元に戻すための不可欠なツールとして紹介されます。
 
-## Preparing the API key
+## API キーの準備
 
-Learners use a shared API key that you provide.
+学習者は、あなたが用意する共有の API キーを使います。
 
-- Create a dedicated **workspace** in the [Anthropic Console](https://console.anthropic.com/) for the
-  workshop, and create an API key in it.
-- Set a **spending limit** on that workspace. As a rough guide, each learner's exercises use a
-  modest number of requests, but costs depend on the model and how much learners experiment.
-  Check usage after a pilot run.
-- Hand out the key in a way that isn't public (for example, in the workshop's private chat), never in
-  the lesson website, the collaborative notes document, or a public repository.
-- **Revoke the key after the workshop.** Remind learners to remove it from `~/.claude/settings.json`.
+- ワークショップ専用の**ワークスペース**を [Anthropic Console](https://console.anthropic.com/) に作成し、その中で API キーを作成します。
+- そのワークスペースに**利用上限額**を設定します。
+  目安として、各学習者の演習で使うリクエスト数はそれほど多くありませんが、費用はモデルと、学習者がどれだけ試すかによって変わります。
+  試験的に実施したあとで、使用量を確認してください。
+- キーは、公開されない方法（例えば、ワークショップの非公開チャット）で配布し、レッスンのウェブサイト、共同ノート、公開リポジトリには決して書かないでください。
+- **ワークショップのあとにキーを失効させてください。** 学習者には、`~/.claude/settings.json` からキーを削除するよう伝えてください。
 
-## Before the workshop: checklist
+## ワークショップの前：チェックリスト
 
-- [ ] Test the whole of episode 4 with the **current** Claude Code extension on a clean machine or
-      user account, especially the API key setup (the docs and UI change often).
-- [ ] Check the names and locations of: the permission modes, the rewind button, `/usage`, and `/init` in the panel.
-- [ ] Check that `git revert HEAD --no-edit` works in the VS Code terminal on each operating system
-      (VS Code 1.149 has no built-in Revert Commit button, so episode 7 uses the terminal).
-- [ ] Run through the episode 5 tasks once so you know roughly what results to expect.
-- [ ] Make sure the spending limit is set and you can watch usage in the Console during the workshop.
+- [ ] クリーンなマシンまたはユーザーアカウントで、**最新の** Claude Code 拡張機能を使ってエピソード 4 の全体をテストする。特に API キーの設定を確認する（ドキュメントや UI はたびたび変わります）。
+- [ ] パネルにある、許可モード、巻き戻しボタン、`/usage`、`/init` の名前と場所を確認する。
+- [ ] 各オペレーティングシステムの VS Code ターミナルで、`git revert HEAD --no-edit` が動作することを確認する（VS Code 1.149 には組み込みの Revert Commit ボタンがないため、エピソード 7 ではターミナルを使います）。
+- [ ] エピソード 5 のタスクを一度通しで実行して、どのような結果になるかをおおよそ把握しておく。
+- [ ] 利用上限額が設定されていて、ワークショップ中に Console で使用量を見られるようにしておく。
 
-## Bonus episode: dev containers
+## ボーナスエピソード：開発コンテナ
 
-The dev containers episode is **optional** and not counted in the half-day timing. Use it at the
-end if there is time, or point learners to it for later. Things to know:
+開発コンテナのエピソードは**オプション**で、半日の所要時間には含まれていません。
+時間があれば最後に使うか、後で取り組むよう学習者に案内してください。
+知っておくべきこと：
 
-- Learners need Docker running, plus free disk space: the finished image is about 1.2 GB with
-  csvkit and pandoc. The first build took a couple of minutes on a fast connection. On conference
-  Wi-Fi, ask learners to build the container before the session, or build it yourself and
-  demonstrate.
-- Docker Desktop keeps images on a virtual disk of fixed size, separate from the computer's free
-  space. If it fills up, commands in the container fail with "No space left on device". Learners
-  who already use Docker may need to remove old images (`docker image prune`, or the Images tab in
-  Docker Desktop) or raise the limit in Settings > Resources.
-- No JSON is written by hand. The configuration comes from **Dev Containers: Add Dev Container
-  Configuration Files...** (Ubuntu template, default version, no features), and Claude Code is
-  added with **Add to devcontainer.json** in the Extensions view's right-click menu.
-- The `Dockerfile` comes from a one-line prompt. In testing (Claude Code 2.1.339), six runs of the
-  prompt all produced the same `Dockerfile` (apart from comments) and the same `"build"` change,
-  and the result built and worked. The episode includes a copy-paste backup in case a learner's
-  result differs.
-- Claude Code treats `.devcontainer` as **sensitive** and asks before writing there, even in
-  Accept edits mode. That is expected; use it to talk about why these files deserve review.
-- The wizard's default Ubuntu version changes over time (it was 26.04, "resolute", when this
-  episode was tested), and the template names the container "Ubuntu".
-- The API key goes in `~/.claude/settings.json` *inside* the container. It is lost when the
-  container is rebuilt, so learners paste it again in the pandoc exercise. Anthropic's dev
-  container documentation shows how to keep it in a Docker volume instead.
-- Git commits work inside the container: the Dev Containers extension copies the learner's git
-  name and email into it.
-- **Apple silicon Macs:** if a learner has set `DOCKER_DEFAULT_PLATFORM=linux/amd64` (some
-  tutorials recommend it), Docker builds an Intel image and runs it under emulation. The terminal
-  then fails with "The terminal process failed to launch ... uv_tty_init returned EINVAL", and
-  Claude Code crashes with "Claude Code couldn't start" and a segmentation fault. VS Code picks up
-  the variable from the shell startup file even when it is opened from the Dock. Remove it, quit
-  and reopen VS Code, and run **Dev Containers: Rebuild Container**.
-- Tested on macOS (Apple silicon) with VS Code 1.149, Dev Containers 0.486.0 and Claude Code
-  2.1.339: the wizard, Add to devcontainer.json, the Claude prompt, the build, csvkit and pandoc,
-  the `code ~/.claude/settings.json` step, and **Reopen Folder Locally**. The API key step was
-  tested with a placeholder key, which Claude Code sent and Anthropic rejected, so no real request
-  was answered. Not yet tested on Windows or Linux.
+- 学習者には、Docker が動いていることに加えて、空きディスク容量が必要です。csvkit と pandoc を含む完成したイメージは約 1.2 GB です。
+  初回のビルドは、高速な接続で数分かかりました。
+  学会会場の Wi-Fi では、セッションの前に学習者にコンテナをビルドしておいてもらうか、自分でビルドしてデモを見せてください。
+- Docker Desktop は、コンピュータの空き容量とは別の、固定サイズの仮想ディスクにイメージを保存します。
+  それがいっぱいになると、コンテナ内のコマンドが "No space left on device" で失敗します。
+  すでに Docker を使っている学習者は、古いイメージを削除する（`docker image prune`、または Docker Desktop の Images タブ）か、Settings > Resources で上限を引き上げる必要があるかもしれません。
+- JSON を手で書くことはありません。
+  設定は **Dev Containers: Add Dev Container Configuration Files...**（Ubuntu テンプレート、既定のバージョン、フィーチャーなし）から作られ、Claude Code は Extensions ビューの右クリックメニューの **Add to devcontainer.json** で追加されます。
+- `Dockerfile` は、1 行のプロンプトから作られます。
+  テストでは（Claude Code 2.1.339）、このプロンプトを 6 回実行して、すべて（コメントを除いて）同じ `Dockerfile` と同じ `"build"` の変更が作られ、その結果はビルドでき、動作しました。
+  学習者の結果が異なる場合に備えて、コピー＆ペースト用のバックアップがエピソードに含まれています。
+- Claude Code は `.devcontainer` を**機密性のあるもの**として扱い、Accept edits モードでもそこへの書き込み前に確認します。
+  これは想定どおりの動作です。これらのファイルがなぜレビューに値するのかを話すのに使ってください。
+- ウィザードの既定の Ubuntu のバージョンは時間とともに変わります（このエピソードをテストしたときは 26.04、"resolute" でした）。また、テンプレートはコンテナに "Ubuntu" という名前を付けます。
+- API キーは、コンテナの*内側*の `~/.claude/settings.json` に置きます。
+  コンテナをリビルドすると失われるので、学習者は pandoc の演習でもう一度貼り付けます。
+  Anthropic の開発コンテナのドキュメントには、代わりに Docker のボリュームに保持する方法が示されています。
+- git のコミットはコンテナ内でも動作します。Dev Containers 拡張機能が、学習者の git の名前とメールアドレスをコンテナにコピーします。
+- **Apple silicon の Mac：** 学習者が `DOCKER_DEFAULT_PLATFORM=linux/amd64` を設定している場合（一部のチュートリアルが推奨しています）、Docker は Intel 用のイメージをビルドしてエミュレーションで実行します。
+  すると、ターミナルが "The terminal process failed to launch ... uv_tty_init returned EINVAL" で失敗し、Claude Code は "Claude Code couldn't start" とセグメンテーションフォールトでクラッシュします。
+  VS Code は、Dock から開いた場合でも、シェルの起動ファイルからその変数を取り込みます。
+  変数を削除し、VS Code を終了して開き直し、**Dev Containers: Rebuild Container** を実行してください。
+- macOS（Apple silicon）上で、VS Code 1.149、Dev Containers 0.486.0、Claude Code 2.1.339 を使ってテスト済みです。
+  ウィザード、Add to devcontainer.json、Claude へのプロンプト、ビルド、csvkit と pandoc、`code ~/.claude/settings.json` のステップ、**Reopen Folder Locally** を確認しました。
+  API キーのステップは、プレースホルダーのキーでテストしました。Claude Code はそれを送信し、Anthropic が拒否したので、実際のリクエストには応答がありませんでした。
+  Windows と Linux では、まだテストしていません。
 
-## Screenshots
+## スクリーンショット
 
-All screenshots are in `episodes/fig/`. They were taken on macOS with VS Code 1.149 and the
-Claude Code extension 2.1.337, using a fresh VS Code profile (`code --user-data-dir <empty folder>`)
-so that no personal extensions, settings or names appear. Git commits in the screenshots use a
-dummy identity ("Aiko Learner"). The interface of both VS Code and the extension changes often:
-before teaching, skim the figures and tell learners where their screen may look different.
+すべてのスクリーンショットは `episodes/fig/` にあります。
+macOS 上で、VS Code 1.149 と Claude Code 拡張機能 2.1.337 を使い、新しい VS Code プロファイル（`code --user-data-dir <empty folder>`）で撮影したので、個人の拡張機能、設定、名前は写っていません。
+スクリーンショット内の git コミットは、ダミーの ID（"Aiko Learner"）を使っています。
+VS Code と拡張機能の両方のインターフェースは頻繁に変わります。
+教える前に図に目を通し、学習者の画面で見た目が異なるかもしれない箇所を伝えてください。
 
-Things that changed in recent versions and affect this lesson:
+最近のバージョンで変わり、このレッスンに影響することがらです。
 
-- Claude Code now starts in **Auto** permission mode. Episode 4 has learners switch to **Manual**.
-- Claude Code asks you to **trust the folder** before starting. The default button is **Don't trust**.
-- VS Code has no built-in **Revert Commit** command, so episode 7 uses `git revert HEAD --no-edit`
-  in the terminal.
-- In narrow windows, VS Code shows diffs **inline** rather than side by side.
-- The Claude Code panel ignores an API key given as `"env": {"ANTHROPIC_API_KEY": ...}`, unless it
-  has already been approved, and it never asks for approval. Episode 4 uses `apiKeyHelper` instead.
+- Claude Code は現在 **Auto** 許可モードで始まります。エピソード 4 では、学習者に **Manual** に切り替えてもらいます。
+- Claude Code は、起動する前に**フォルダを信頼する**かどうかを尋ねます。既定のボタンは **Don't trust** です。
+- VS Code には組み込みの **Revert Commit** コマンドがないため、エピソード 7 ではターミナルで `git revert HEAD --no-edit` を使います。
+- 幅の狭いウィンドウでは、VS Code は差分を左右並びではなく**インライン**で表示します。
+- Claude Code パネルは、`"env": {"ANTHROPIC_API_KEY": ...}` として与えられた API キーを、すでに承認されていない限り無視し、承認を求めることもありません。エピソード 4 では代わりに `apiKeyHelper` を使います。
 
-## Teaching tips
+## 教え方のヒント
 
-- **Results vary.** The agent will not give the same answer twice. Treat differences between learners
-  as discussion material. They show why verification matters.
-- **Narrate your reviewing.** When live coding, spend as long talking through the diff as writing the prompt.
-- **Keep learners in Manual mode.** It's slower, but it means they see every change and command.
-- **The sample data has deliberate problems** (inconsistent dates, misspellings, a duplicate row, a
-  blank count, a count written as a word, a negative count). Some (the `-3`) can't be resolved
-  from the files and should be left to a human decision. Use this to discuss when *not* to let the agent decide.
-- **Git identity** errors are the most common blocker in episode 3. Have learners run the
-  `git config` commands early.
-- On Windows, the VS Code terminal may open PowerShell instead of Git Bash. The lesson only uses
-  `ls` and `git` commands, which work in both.
+- **結果は変わります。** エージェントは同じ答えを 2 度返しません。学習者間の違いは議論の材料にしてください。それは検証がなぜ重要かを示しています。
+- **レビューの様子を声に出して説明しましょう。** ライブコーディングでは、プロンプトを書くのと同じ時間をかけて、差分を説明しながら確認してください。
+- **学習者を Manual モードのままにしましょう。** 遅くなりますが、すべての変更とコマンドが見えます。
+- **サンプルデータには意図的な問題があります**（一貫しない日付、綴りの間違い、重複した行、空欄の個体数、単語で書かれた個体数、負の個体数）。
+  一部（`-3`）はファイルからは解決できず、人間の判断に任せるべきです。
+  これを使って、エージェントに判断させるべき*でない*ときについて話し合ってください。
+- **git の ID（名前とメールアドレス）**のエラーは、エピソード 3 で最もよくある障害です。学習者には、早めに `git config` のコマンドを実行してもらってください。
+- Windows では、VS Code のターミナルが Git Bash ではなく PowerShell で開くことがあります。このレッスンで使うのは `ls` と `git` のコマンドだけで、どちらでも動作します。
 
-## Regenerating the sample data zip
+## サンプルデータの zip を再生成する
 
-The files learners download are in `episodes/data/field-notes/`. After editing them, rebuild the zip
-from the `episodes/data` folder:
+学習者がダウンロードするファイルは `episodes/data/field-notes/` にあります。
+編集したあとは、`episodes/data` フォルダから zip を作り直してください。
 
 ```bash
 rm field-notes.zip && zip -r field-notes.zip field-notes -x '.*'

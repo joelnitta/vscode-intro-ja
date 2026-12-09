@@ -1,131 +1,132 @@
 ---
-title: 'What is an AI agent?'
+title: 'AI エージェントとは？'
 teaching: 10
 exercises: 5
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- What is the difference between an AI chatbot and an AI agent?
-- Why would I use an AI agent inside a code editor?
-- What are AI agents good at, and what are they bad at?
+- AI チャットボットと AI エージェントの違いは何ですか？
+- なぜコードエディタの中で AI エージェントを使うのでしょうか？
+- AI エージェントは何が得意で、何が苦手ですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Describe how an AI agent differs from a chat interface.
-- List tasks that an AI agent can help with and tasks where it needs close supervision.
-- Explain why the person using the agent is still responsible for the result.
+- AI エージェントがチャットインターフェースとどう違うかを説明する
+- AI エージェントが手伝えるタスクと、注意深い監督が必要なタスクを挙げる
+- エージェントを使う人が、結果に対して責任を負い続ける理由を説明する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## From chatting to acting
+## チャットから行動へ
 
-You may already have used an AI **chatbot** such as the Claude or ChatGPT website.
-You type a question, it types an answer, and if the answer includes some code or text you
-want to use, *you* copy it, paste it into a file, save it, and run it.
+Claude や ChatGPT のウェブサイトのような AI **チャットボット**を、すでに使ったことがあるかもしれません。
+質問を入力すると答えが返ってきます。
+その答えに使いたいコードやテキストが含まれていれば、*あなた自身*がコピーしてファイルに貼り付け、保存して実行します。
 
-An AI **agent** goes one step further. Instead of only *talking* about your files,
-it can *work with* them:
+AI **エージェント**はさらに一歩進んでいます。
+ファイルについて*話す*だけでなく、ファイルを*直接扱う*ことができます。
 
-- it can **read** the files in your project folder,
-- it can **create and edit** files,
-- it can **run commands** (for example, to count lines in a file or check that a web page builds),
-- and it can **look at the results** of what it did and try again.
+- プロジェクトフォルダ内のファイルを**読む**ことができます。
+- ファイルを**作成・編集**できます。
+- **コマンドを実行**できます（例えば、ファイルの行数を数えたり、ウェブページがビルドできるか確認したりします）。
+- 自分が行ったことの**結果を確認**して、やり直すことができます。
 
-In this lesson we use **Claude Code**, an agent made by Anthropic, inside the free code editor
-**Visual Studio Code** (VS Code). You describe what you want in plain language, and the agent
-proposes changes to your files. You decide whether to accept them.
+このレッスンでは、無料のコードエディタ **Visual Studio Code**（VS Code）の中で、Anthropic が作ったエージェントである **Claude Code** を使います。
+やりたいことを普通の言葉で伝えると、エージェントがファイルへの変更を提案します。
+それを受け入れるかどうかを決めるのはあなたです。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Chatbot vs. agent
+### チャットボットとエージェントの比較
 
-| | Chatbot (web chat) | Agent (Claude Code) |
+| | チャットボット（ウェブチャット） | エージェント（Claude Code） |
 |---|---|---|
-| Sees your files | Only what you paste in | Can open any file in the project folder |
-| Changes your files | No, you copy and paste | Yes, after you approve |
-| Runs commands | No | Yes, after you approve |
-| Checks its own work | Only if you tell it the result | Can run a command and read the output |
+| ファイルを見られるか | 貼り付けたものだけ | プロジェクトフォルダ内のどのファイルでも開ける |
+| ファイルを変更するか | しない（コピー＆ペーストが必要） | する（あなたの承認後） |
+| コマンドを実行するか | しない | する（あなたの承認後） |
+| 自分の作業を確認するか | 結果を伝えた場合のみ | コマンドを実行して出力を読める |
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Why use an agent inside an editor?
+## なぜエディタの中でエージェントを使うのか？
 
-An editor like VS Code shows you your whole project: the files, what is inside them, and
-(as we will see) exactly what changed. That matters because an agent can change many
-files quickly. The editor is where you **watch** and **check** what the agent is doing.
+VS Code のようなエディタでは、プロジェクト全体（ファイルとその中身、そして（後で見るように）何が変更されたか）を正確に確認できます。
+エージェントは多数のファイルをすばやく変更できるので、これは重要です。
+エディタは、エージェントが何をしているかを**見守り**、**チェック**する場所です。
 
-## What agents are good at, and not so good at
+## エージェントが得意なこと、苦手なこと
 
-Agents are often good at:
+エージェントが得意なことは、たとえば次のようなものです。
 
-- explaining what an unfamiliar file or project does,
-- repetitive edits (renaming, reformatting, fixing the same problem in many places),
-- writing a first draft of a document, script, or web page,
-- finding likely causes of an error message.
+- 見慣れないファイルやプロジェクトが何をするものかを説明する
+- 繰り返しの編集（名前の変更、書式の整形、多数の箇所での同じ問題の修正）
+- 文書、スクリプト、ウェブページの最初の下書きを書く
+- エラーメッセージの原因として考えられるものを見つける
 
-Agents need close supervision when:
+次のような場合、エージェントには注意深い監督が必要です。
 
-- the task needs facts that are not in your files (they may **make things up** with full confidence),
-- the "right" answer depends on knowledge only you have (for example, what a smudged field note really said),
-- the change is large or touches many files at once,
-- the task involves private data, passwords, or deleting things.
+- タスクにあなたのファイルにない事実が必要な場合（自信満々に**でたらめを言う**ことがあります）
+- 「正しい」答えが、あなただけが持つ知識に左右される場合（例えば、かすれたフィールドノートに実際に何と書いてあったか）
+- 変更が大きい、または一度に多数のファイルに及ぶ場合
+- 非公開のデータやパスワード、削除を伴う場合
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### You are still the author
+### 著者はあくまであなた
 
-The agent is a fast, tireless assistant, but it does not understand *why* your project
-exists. If it puts a mistake into your data or report, the mistake is still yours.
-Throughout this lesson we will practise three habits:
+エージェントは速くて疲れ知らずのアシスタントですが、あなたのプロジェクトが*なぜ*存在するのかは理解していません。
+エージェントがデータやレポートに間違いを紛れ込ませたとしても、その間違いはあなたのものです。
+このレッスンを通して、3 つの習慣を身につけます。
 
-1. **Save a checkpoint** (a git commit) before asking the agent to change anything.
-2. **Review every change** the agent proposes.
-3. **Verify the result** yourself before you rely on it.
+1. エージェントに何かを変更させる前に、**チェックポイントを保存する**（git コミット）。
+2. エージェントが提案する**すべての変更をレビューする**。
+3. 結果に頼る前に、自分で**結果を検証する**。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Using an agent costs money
+### エージェントの利用にはお金がかかります
 
-Every request you send to Claude is processed on Anthropic's servers and is billed by the amount
-of text (measured in **tokens**) going in and out. In this workshop your instructor provides an
-**API key** that pays for this. Please use it only for the lesson exercises.
+Claude に送るリクエストはすべて Anthropic のサーバーで処理され、入出力されるテキストの量（**トークン**で測ります）に応じて課金されます。
+このワークショップでは、講師がその費用を支払う **API キー**を提供します。
+レッスンの演習にのみ使ってください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Good job for an agent?
+## エージェントに任せてよい仕事？
 
-For each task, decide whether it is a good job to hand to an agent, a job for an agent
-*with careful checking*, or a job you should do yourself. Discuss with your neighbour.
+それぞれのタスクについて、エージェントに任せてよい仕事か、*注意深いチェックを前提に*エージェントに任せる仕事か、自分でやるべき仕事かを判断してください。
+隣の人と話し合いましょう。
 
-1. Turning a list of 200 dates written in different formats into one consistent format.
-2. Deciding whether an outlier in your data is a real observation or a typo.
-3. Writing a first draft of a README that explains what files are in a folder.
-4. Deleting "all the files we don't need any more" from a project.
+1. さまざまな形式で書かれた 200 件の日付を、統一された 1 つの形式に変換する。
+2. データの外れ値が本当の観測値なのか、入力ミスなのかを判断する。
+3. フォルダ内のファイルを説明する README の最初の下書きを書く。
+4. プロジェクトから「もう必要ないファイルすべて」を削除する。
 
 :::::::::::::::::::::::: solution
 
-There is room for discussion, but a reasonable answer is:
+議論の余地はありますが、妥当な答えは次のとおりです。
 
-1. **Good job for an agent**, but spot-check a few dates afterwards.
-2. **Do it yourself.** The agent can point out the outlier, but only you (or your field notes) know what really happened.
-3. **Good job for an agent, with checking.** It can see the files, but it may guess wrongly about what they are for.
-4. **Careful!** Deleting is hard to undo, and "don't need" is your judgement, not the agent's. At the very least, make sure you have a backup (a git commit) first.
+1. **エージェントに任せてよい仕事**ですが、後でいくつかの日付を抜き取りで確認してください。
+2. **自分でやりましょう。** エージェントは外れ値を指摘できますが、実際に何が起きたかを知っているのはあなた（またはあなたのフィールドノート）だけです。
+3. **チェックを前提に、エージェントに任せてよい仕事です。** エージェントはファイルを見ることができますが、それが何のためのものかを間違って推測するかもしれません。
+4. **要注意！** 削除は元に戻しにくく、「必要ない」というのはエージェントではなくあなたの判断です。
+   少なくとも、先にバックアップ（git コミット）を取っておきましょう。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- A chatbot only talks; an agent can read files, edit files, and run commands on your computer.
-- Claude Code is an AI agent that works inside the VS Code editor.
-- Agents are fast at routine work but can make confident mistakes.
-- You are responsible for everything the agent changes: checkpoint, review, verify.
+- チャットボットは話すだけですが、エージェントはあなたのコンピュータ上でファイルを読み、編集し、コマンドを実行できます。
+- Claude Code は、VS Code エディタの中で動作する AI エージェントです。
+- エージェントは定型作業が速い反面、自信満々に間違えることがあります。
+- エージェントが変更するすべてに責任を負うのはあなたです。チェックポイントを作り、レビューし、検証しましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::

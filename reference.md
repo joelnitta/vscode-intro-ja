@@ -1,93 +1,93 @@
 ---
-title: 'Reference'
+title: 'リファレンス'
 ---
 
-## Glossary
+## 用語集
 
-Activity Bar
-:   The strip of icons on the far left of the VS Code window, used to switch between views such as Explorer and Source Control.
+アクティビティバー（Activity Bar）
+:   VS Code ウィンドウの左端にあるアイコンの帯。Explorer や Source Control などのビューを切り替えるのに使います。
 
-Agent (AI agent)
-:   An AI system that can take actions, such as reading and editing files or running commands, rather than only replying with text.
+エージェント（AI エージェント）
+:   テキストで返答するだけでなく、ファイルの読み取りや編集、コマンドの実行といった行動を取れる AI システム。
 
-API key
-:   A secret string that identifies who pays for requests to an AI service. Treat it like a password.
+API キー
+:   AI サービスへのリクエストの費用を誰が支払うかを識別する秘密の文字列。パスワードと同じように扱ってください。
 
-Checkpoint
-:   A snapshot Claude Code keeps of the files it edits, so you can rewind them. Not a replacement for git.
+チェックポイント
+:   Claude Code が、編集したファイルについて保存するスナップショット。ファイルを巻き戻すのに使えます。git の代わりにはなりません。
 
 `CLAUDE.md`
-:   A file in your project with standing instructions that Claude Code reads at the start of every conversation.
+:   プロジェクト内にある、常時有効な指示を書いたファイル。Claude Code は会話を始めるたびに読み込みます。
 
-Command Palette
-:   The VS Code search box for commands (Ctrl/Cmd+Shift+P).
+コマンドパレット（Command Palette）
+:   VS Code のコマンド用の検索ボックス（Ctrl/Cmd+Shift+P）。
 
-Commit
-:   A snapshot of your project saved in git, with a message, an author, and a time.
+コミット
+:   git に保存された、プロジェクトのスナップショット。メッセージ、作者、時刻が付きます。
 
-Container
-:   An isolated environment, like a lightweight separate computer, with its own operating system and programs. A running copy of an image.
+コンテナ
+:   独自のオペレーティングシステムとプログラムを持つ、軽量で独立したコンピュータのような隔離された環境。イメージの実行中のコピー。
 
-Context
-:   Everything the model sees when answering: your prompt, the conversation so far, files it has read, and project instructions.
+コンテキスト
+:   モデルが答えるときに見ているものすべて。あなたのプロンプト、ここまでの会話、読み込んだファイル、プロジェクトの指示。
 
-Dev container
-:   A container that VS Code opens your project in, defined by files in the project's `.devcontainer` folder.
+開発コンテナ（dev container）
+:   VS Code がプロジェクトを開くコンテナ。プロジェクトの `.devcontainer` フォルダ内のファイルで定義されます。
 
-Diff
-:   A view of the differences between two versions of a file: removed lines in red, added lines in green.
+差分（diff）
+:   ファイルの 2 つのバージョンの違いを表示したもの。削除された行は赤、追加された行は緑で表示されます。
 
 Discard Changes
-:   Return a file to how it was at the last commit, throwing away uncommitted changes.
+:   ファイルを直前のコミットの状態に戻し、コミットされていない変更を捨てること。
 
 `Dockerfile`
-:   A text file with the recipe for building a container image: the starting image and the programs to install.
+:   コンテナイメージを構築するためのレシピが書かれたテキストファイル。出発点となるイメージと、インストールするプログラムが書かれています。
 
-Hallucination
-:   A confident statement from an AI that is false or not supported by its sources.
+ハルシネーション
+:   AI による、誤っている、またはその情報源に裏付けのない、自信に満ちた発言。
 
-Image (container image)
-:   A saved, ready-made environment built from a `Dockerfile`, from which containers are started.
+イメージ（コンテナイメージ）
+:   `Dockerfile` から構築された、保存済みのすぐに使える環境。コンテナはここから起動されます。
 
-Permission mode
-:   The setting that controls whether Claude Code must ask before editing files or running commands.
+許可モード（permission mode）
+:   Claude Code がファイルの編集やコマンドの実行の前に確認しなければならないかどうかを制御する設定。
 
-Plan mode
-:   A permission mode in which Claude investigates and proposes a plan without changing anything.
+Plan モード
+:   Claude が何も変更せずに調査して計画を提案する許可モード。
 
-Prompt
-:   The instructions or question you give to the AI.
+プロンプト
+:   AI に与える指示や質問。
 
-Repository
-:   A folder whose history is tracked by git.
+リポジトリ
+:   git が履歴を追跡しているフォルダ。
 
-Revert
-:   Undo a commit by making a new commit with the opposite changes, which keeps the history.
+リバート（revert）
+:   反対の変更を行う新しいコミットを作ることでコミットを取り消すこと。履歴は残ります。
 
-Stage
-:   Choose which changes will go into the next commit.
+ステージ（stage）
+:   次のコミットに含める変更を選ぶこと。
 
-Token
-:   The unit of text AI models read and write (roughly three-quarters of a word). Usage is billed per token.
+トークン
+:   AI モデルが読み書きするテキストの単位（おおよそ単語の 4 分の 3）。利用料金はトークン単位で課金されます。
 
-Workspace
-:   The folder opened in VS Code. Claude Code works inside it.
+ワークスペース
+:   VS Code で開いたフォルダ。Claude Code はその中で作業します。
 
-## Quick reference: the working cycle
+## クイックリファレンス：作業サイクル
 
-1. **Commit**: start from a clean state.
-2. **Prompt**: one clear, small task, with a goal, context, constraints, and a way to check.
-3. **Review**: read every proposed diff; accept or reject.
-4. **Verify**: check the result yourself.
-5. **Commit**: with a message recording that the agent did it.
+1. **コミット**：クリーンな状態から始める。
+2. **プロンプト**：目的、コンテキスト、制約、確認方法を含めた、明確で小さなタスクを 1 つ。
+3. **レビュー**：提案された差分をすべて読み、承認または却下する。
+4. **検証**：結果を自分でチェックする。
+5. **コミット**：エージェントが行ったことを記録したメッセージを付ける。
 
-## Useful commands in the Claude Code prompt box
+## Claude Code のプロンプトボックスで使える便利なコマンド
 
-| Command | What it does |
+| コマンド | 動作 |
 |---|---|
-| `@filename` | Refer to a specific file |
-| `/clear` | Start a fresh conversation |
-| `/plan` | Switch to Plan mode |
-| `/rewind` | Restore files and/or conversation to an earlier point |
-| `/usage` | Show tokens and cost for this session |
-| `/config` | Claude Code settings |
+| `@filename` | 特定のファイルを参照する |
+| `/clear` | 新しい会話を始める |
+| `/plan` | Plan モードに切り替える |
+| `/rewind` | ファイルや会話を以前の時点に復元する |
+| `/usage` | このセッションのトークン数とコストを表示する |
+| `/config` | Claude Code の設定 |

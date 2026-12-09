@@ -1,16 +1,15 @@
 ---
-title: Learner Profiles
+title: 学習者プロフィール
 ---
 
-**Aiko** is a graduate student in ecology. She keeps her field data in spreadsheets and has
-tried an AI chatbot to write a few formulas, but has never used a code editor or git.
-She has heard that AI agents can "do the coding for you" and wants to know whether she can
-trust one with her thesis data.
+**Aiko** は生態学を専攻する大学院生です。
+フィールドデータはスプレッドシートで管理しており、AI チャットボットで数式をいくつか書いてもらったことはありますが、コードエディタや git は使ったことがありません。
+AI エージェントが「コーディングを代わりにやってくれる」と聞いたことがあり、自分の学位論文のデータを任せて信頼できるのかを知りたいと思っています。
 
-**Marcus** is a lab technician who maintains a handful of text-based protocols and data files
-shared by his group. Several versions of the same file float around by email. He wants an
-easier way to make consistent edits and keep track of who changed what.
+**Marcus** は、研究室のグループで共有しているテキストベースの手順書やデータファイルをいくつか管理している技術職員です。
+同じファイルのいくつものバージョンがメールで出回っています。
+編集を一貫して行い、誰が何を変更したかを追跡する、もっと簡単な方法を求めています。
 
-**Priya** is a librarian who builds small web pages and reports. She can copy and paste code
-but doesn't feel confident writing it. She wants to use an AI agent to draft pages, and needs
-to learn how to check its work and undo it when it goes wrong.
+**Priya** は、小さなウェブページやレポートを作っている司書です。
+コードをコピー＆ペーストはできますが、自分で書くことには自信がありません。
+AI エージェントを使ってページの下書きを作りたいと考えており、その作業をチェックする方法と、うまくいかなかったときに元に戻す方法を学ぶ必要があります。

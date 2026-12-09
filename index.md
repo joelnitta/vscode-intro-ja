@@ -2,32 +2,34 @@
 site: sandpaper::sandpaper_site
 ---
 
-AI **agents** can do more than chat: they can read the files in your project, edit them, and run
-commands for you. Used well, they save a lot of time. Used carelessly, they can quietly put
-mistakes into your work.
+AI **エージェント**はチャットだけではありません。
+プロジェクト内のファイルを読み、編集し、あなたの代わりにコマンドを実行できます。
+うまく使えば、多くの時間を節約できます。
+不注意に使うと、気づかないうちに作業に間違いを紛れ込ませてしまうことがあります。
 
-This lesson introduces novice coders to working with an AI agent,
-[Claude Code](https://code.claude.com/docs), inside the free code editor
-[Visual Studio Code](https://code.visualstudio.com/) (VS Code). Learners work on a small,
-messy, real-world-style project (bird survey data and field notes) and learn a safe working cycle:
+このレッスンでは、プログラミング初心者を対象に、無料のコードエディタ
+[Visual Studio Code](https://code.visualstudio.com/)（VS Code）の中で AI エージェント
+[Claude Code](https://code.claude.com/docs) を使って作業する方法を紹介します。
+学習者は、散らかった実世界風の小さなプロジェクト（鳥類調査データとフィールドノート）に取り組みながら、安全な作業サイクルを学びます。
 
-> **commit → prompt → review → verify → commit**
+> **コミット → プロンプト → レビュー → 検証 → コミット**
 
-A recurring theme is **version control with git**. When an agent can change many files in
-seconds, git is what lets you see exactly *who changed what*, and undo it when things go wrong.
+繰り返し登場するテーマは **git によるバージョン管理**です。
+エージェントが数秒で多数のファイルを変更できるとき、git があれば*誰が何を変更したのか*を正確に確認でき、問題が起きたときには元に戻せます。
 
-No programming language is needed: all the examples use plain text, Markdown, CSV, and HTML files.
+プログラミング言語の知識は必要ありません。
+すべての例でプレーンテキスト、Markdown、CSV、HTML ファイルを使います。
 
 :::::::::::::::::::::::::::::::::::::::::: prereq
 
-## Prerequisites
+## 前提条件
 
-- You can use a computer to create folders, download and unzip files, and install software.
-- No previous experience with programming, VS Code, git, or AI tools is needed.
-- Your instructor will provide an API key for Claude during the workshop.
+- コンピュータでフォルダを作成したり、ファイルをダウンロードして解凍したり、ソフトウェアをインストールしたりできる。
+- プログラミング、VS Code、git、AI ツールの経験は必要ありません。
+- ワークショップ中に、講師が Claude 用の API キーを提供します。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-The lesson takes about **3 hours 20 minutes** including exercises, so with a short break it fits a half-day workshop.
-An optional bonus episode shows how to run the project, and the agent, in a **dev container**.
-Please follow the [setup instructions](learners/setup.md) before the workshop.
+演習を含めてレッスンの所要時間は約 **3 時間 20 分**です。短い休憩を挟めば、半日のワークショップに収まります。
+オプションのボーナスエピソードでは、プロジェクトとエージェントを**開発コンテナ（dev container）**の中で実行する方法を紹介します。
+ワークショップの前に、[セットアップ手順](learners/setup.md)を済ませてください。

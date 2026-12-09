@@ -1,64 +1,63 @@
 ---
-title: 'Git: your safety net'
+title: 'Git：あなたのセーフティネット'
 teaching: 20
 exercises: 15
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- Why is version control especially important when working with an AI agent?
-- How do I save a snapshot of my project and see what changed?
-- How do I undo changes I don't want?
+- AI エージェントと作業するとき、バージョン管理が特に重要なのはなぜですか？
+- プロジェクトのスナップショットを保存し、何が変わったかを確認するにはどうすればよいですか？
+- 不要な変更を元に戻すにはどうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain how git records who changed what, and why that matters with AI.
-- Turn a folder into a git repository from VS Code.
-- Stage and commit changes using the Source Control view.
-- View a diff and discard unwanted changes.
+- git が「誰が何を変更したか」をどのように記録するか、そして AI を使うときにそれがなぜ重要かを説明する
+- VS Code からフォルダを git リポジトリにする
+- ソース管理ビューで変更をステージし、コミットする
+- 差分（diff）を表示し、不要な変更を破棄する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Why git, and why now?
+## なぜ git なのか、なぜ今なのか？
 
-**Git** is a version control system: it keeps a history of snapshots of your project.
-Each snapshot is called a **commit**, and each commit records:
+**Git** はバージョン管理システムで、プロジェクトのスナップショットの履歴を保存します。
+それぞれのスナップショットは**コミット**と呼ばれ、各コミットには次のことが記録されます。
 
-- **what** changed (which lines in which files),
-- **who** made the change,
-- **when**, and
-- **why** (a short message written by whoever made the commit).
+- **何が**変わったか（どのファイルのどの行か）
+- **誰が**変更したか
+- **いつ**変更したか
+- **なぜ**変更したか（コミットした人が書く短いメッセージ）
 
-Git is useful for any project, but it becomes **essential** once an AI agent is involved:
+git はどんなプロジェクトにも役立ちますが、AI エージェントが関わるようになると**不可欠**になります。
 
-- **An agent can change many files in seconds.** Without git it is hard to see exactly what it changed.
-- **You need to know who did what.** Months from now, you will want to know whether *you* typed
-  a number or the agent changed it. Commit messages (and separate commits for your work and the
-  agent's work) record that.
-- **Agents make mistakes.** With git, any change can be undone, back to any earlier snapshot.
+- **エージェントは数秒で多数のファイルを変更できます。** git がなければ、何が変更されたかを正確に把握するのは困難です。
+- **誰が何をしたかを知る必要があります。** 数か月後に、ある数値を*あなた*が入力したのか、エージェントが変更したのかを知りたくなるでしょう。
+  コミットメッセージ（そして、あなたの作業とエージェントの作業を別々のコミットにすること）がそれを記録します。
+- **エージェントは間違えます。** git があれば、どんな変更も以前のどのスナップショットにでも元に戻せます。
 
-Think of a commit as a **save point** in a video game: before you try something risky
-(like letting an agent edit your data), you save, so that you can always go back.
+コミットは、ビデオゲームの**セーブポイント**のようなものだと考えてください。
+危険なことを試す前（エージェントにデータを編集させる前など）にセーブしておけば、いつでも戻れます。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### The golden rule
+### 黄金律
 
-**Commit before every agent task.** If your project is committed, the worst an agent can do
-to it is a short trip back to your last commit.
+**エージェントのタスクの前には必ずコミットしましょう。**
+プロジェクトがコミットされていれば、エージェントがプロジェクトに対してできる最悪のことは、直前のコミットまで少し戻る程度で済みます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-In this lesson we use git through VS Code's **Source Control** view, so you don't need to type
-any git commands. (VS Code runs the git commands for you behind the scenes.)
+このレッスンでは、VS Code の**ソース管理**ビューを通して git を使うので、git のコマンドを入力する必要はありません。
+（VS Code が裏側で git のコマンドを実行してくれます。）
 
-## Tell git who you are
+## git に自分が誰かを教える
 
-Git attaches your name and email to every commit. You need to set them once per computer.
-Open the terminal in VS Code (**View > Terminal**) and run these two commands, with your own name
-and email:
+git はすべてのコミットにあなたの名前とメールアドレスを付けます。
+これはコンピュータごとに 1 回設定する必要があります。
+VS Code でターミナルを開き（**View > Terminal**）、あなた自身の名前とメールアドレスで次の 2 つのコマンドを実行します。
 
 ```bash
 git config --global user.name "Your Name"
@@ -67,151 +66,153 @@ git config --global user.email "you@example.com"
 
 ::::::::::::::::::::::::::::::::::::: instructor
 
-Some learners will already have git configured. Ask them to check with
-`git config --global --list`. A missing identity is the most common reason the first commit
-fails in VS Code with an error like *"Make sure you configure your user.name and user.email"*.
+すでに git を設定済みの学習者もいるでしょう。
+`git config --global --list` で確認するよう伝えてください。
+ID が未設定であることは、VS Code での最初のコミットが *"Make sure you configure your user.name and user.email"* のようなエラーで失敗する最もよくある原因です。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Make the folder a repository
+## フォルダをリポジトリにする
 
-1. Click the **Source Control** icon in the Activity Bar (it looks like a branching line).
-2. Click **Initialize Repository**.
+1. アクティビティバーの **Source Control** アイコン（枝分かれした線のように見えます）をクリックします。
+2. **Initialize Repository** をクリックします。
 
-![The Source Control view in a folder that is not yet a git repository.](fig/scm-initialize.png){alt='Screenshot of the VS Code Source Control view. It says the folder does not have a Git repository and shows a blue Initialize Repository button, outlined in orange, and a Publish to GitHub button below it.'}
+![まだ git リポジトリではないフォルダでのソース管理ビュー](fig/scm-initialize.png){alt='VS Code のソース管理ビューのスクリーンショット。フォルダに Git リポジトリがないというメッセージと、オレンジ色で囲まれた青い Initialize Repository ボタン、その下の Publish to GitHub ボタンが表示されている。'}
 
-Your `field-notes` folder is now a **git repository**. The Source Control view lists every file
-under **Changes** with a **U** next to it: these are *untracked* files that git has never saved.
+`field-notes` フォルダは、**git リポジトリ**になりました。
+ソース管理ビューの **Changes** の下にすべてのファイルが一覧表示され、それぞれの横に **U** が付いています。
+これらは git が一度も保存していない*未追跡（untracked）*のファイルです。
 
-![After initializing, every file is listed as untracked (U).](fig/scm-untracked.png){alt='Screenshot of the Source Control view after initializing the repository. A commit message box and Commit button are at the top. Under Changes, notes.md, observations.csv and README.md are each marked with a green U, labelled "U = untracked".'}
+![初期化後は、すべてのファイルが未追跡（U）として表示される。](fig/scm-untracked.png){alt='リポジトリを初期化した後のソース管理ビューのスクリーンショット。上部にコミットメッセージ欄と Commit ボタンがある。Changes の下で notes.md、observations.csv、README.md のそれぞれに緑の U が付いており、"U = untracked" と注記されている。'}
 
-## Your first commit
+## 最初のコミット
 
-A commit happens in two steps:
+コミットは 2 つのステップで行います。
 
-1. **Stage** the changes you want to include. Hover over **Changes** and click the **+**
-   (Stage All Changes). The files move to **Staged Changes**.
-2. **Commit** them. Type a message in the box at the top, such as
-   `Add original field data`, and click **Commit**.
+1. 含めたい変更を**ステージ**します。
+   **Changes** にマウスを重ねて **+**（Stage All Changes）をクリックします。
+   ファイルが **Staged Changes** に移動します。
+2. それらを**コミット**します。
+   上部のボックスに `Add original field data` のようなメッセージを入力し、**Commit** をクリックします。
 
-![Staged files are marked A (added). Write a message, then click Commit.](fig/scm-commit.png){alt='Screenshot of the Source Control view with three files under Staged Changes, each marked A. The message box containing "Add original field data" is outlined in blue and labelled "1. Write a message"; the Commit button is outlined in green and labelled "2. Click Commit".'}
+![ステージされたファイルには A（追加）が付く。メッセージを書き、Commit をクリックする。](fig/scm-commit.png){alt='Staged Changes の下に 3 つのファイルがあり、それぞれに A が付いているソース管理ビューのスクリーンショット。"Add original field data" と入力されたメッセージ欄は青で囲まれ "1. Write a message" と注記され、Commit ボタンは緑で囲まれ "2. Click Commit" と注記されている。'}
 
-The list of changes is now empty: everything in the folder is saved in git.
+変更の一覧は空になりました。フォルダ内のすべてが git に保存されたのです。
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Forgot to stage?
+### ステージし忘れたら？
 
-If you click **Commit** when nothing is staged, VS Code asks whether to stage all your changes
-and commit them directly. Answering **Yes** is fine when you want to commit everything that changed.
+何もステージされていない状態で **Commit** をクリックすると、VS Code は、すべての変更をステージしてそのままコミットするかどうかを尋ねます。
+変更されたものをすべてコミットしたい場合は、**Yes** と答えて構いません。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Write messages for your future self
+### 未来の自分のためにメッセージを書く
 
-A good commit message says *what* changed and, if it isn't obvious, *why*.
-`Fix typos in species names` is far more useful than `update`.
-When the agent made the change, say so, for example
-`Standardise date format (done by Claude, checked by me)`.
+よいコミットメッセージは、*何が*変わったか、そして自明でなければ*なぜ*変わったかを伝えます。
+`Fix typos in species names` は `update` よりもはるかに役立ちます。
+エージェントが変更を行った場合は、そのことも書きましょう。例えば
+`Standardise date format (done by Claude, checked by me)` のようにします。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Seeing what changed: the diff
+## 何が変わったかを見る：差分（diff）
 
-Open `README.md`, change the description to
+`README.md` を開き、説明を
 `Bird counts from the spring 2026 survey at North Pond, Oak Woods, and Meadow.`
-and add a new line `Survey leads: AK, JT, MS.`, then save.
+に変更し、新しい行 `Survey leads: AK, JT, MS.` を追加して、保存します。
 
-Back in Source Control, `README.md` appears under **Changes** with an **M** (modified).
-Click it. VS Code opens a **diff** view: the old version on the left, the new version on the
-right, with removed lines in red and added lines in green.
+ソース管理ビューに戻ると、`README.md` が **Changes** の下に **M**（modified：変更済み）付きで表示されています。
+それをクリックしてください。
+VS Code が**差分（diff）**ビューを開きます。左が古いバージョン、右が新しいバージョンで、削除された行は赤、追加された行は緑で表示されます。
 
-![A diff of README.md: the last commit on the left, your current version on the right.](fig/diff-view.png){alt='Screenshot of a side-by-side diff of README.md. On the left, the line "Bird counts from the spring survey." is highlighted in red. On the right, the new lines "Bird counts from the spring 2026 survey at North Pond, Oak Woods, and Meadow." and "Survey leads: AK, JT, MS." are highlighted in green.'}
+![README.md の差分。左が直前のコミット、右があなたの現在のバージョン。](fig/diff-view.png){alt='README.md を左右に並べた差分のスクリーンショット。左側では "Bird counts from the spring survey." の行が赤で強調されている。右側では新しい行 "Bird counts from the spring 2026 survey at North Pond, Oak Woods, and Meadow." と "Survey leads: AK, JT, MS." が緑で強調されている。'}
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Side by side or inline?
+### 左右並びか、インラインか？
 
-If the VS Code window is narrow, the diff may be shown **inline** instead: one column, with the
-removed line in red directly above the added line in green. It's the same information. Making the
-window wider switches back to side by side.
+VS Code のウィンドウが狭いと、差分が**インライン**で表示されることがあります。
+1 列になり、削除された行（赤）が追加された行（緑）のすぐ上に表示されます。
+情報は同じです。
+ウィンドウを広げると、左右並びの表示に戻ります。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Reading diffs is the most important skill for working with an agent. **Every time** the agent
-changes something, this is where you check its work.
+差分を読むことは、エージェントと作業するうえで最も重要なスキルです。
+エージェントが何かを変更する**たびに**、ここでその作業をチェックします。
 
-## Undoing changes
+## 変更を元に戻す
 
-Suppose you don't want that change after all. In the Source Control view, hover over
-`README.md` and click the **Discard Changes** arrow (↶). Confirm, and the file goes back to
-how it was at the last commit.
+やはりその変更は要らなかったとします。
+ソース管理ビューで `README.md` にマウスを重ね、**Discard Changes** の矢印（↶）をクリックします。
+確認すると、ファイルは直前のコミットの状態に戻ります。
 
-![Buttons appear next to a changed file when you hover over it.](fig/scm-discard.png){alt='Screenshot of the Source Control view with README.md listed under Changes, marked M. Next to it are three small buttons; the curved-arrow Discard Changes button is circled in orange and the plus-sign Stage button is circled in green.'}
+![変更されたファイルにマウスを重ねると、横にボタンが表示される。](fig/scm-discard.png){alt='Changes の下に README.md が M 付きで表示されているソース管理ビューのスクリーンショット。その横に小さなボタンが 3 つあり、曲がった矢印の Discard Changes ボタンはオレンジ色で、プラス記号の Stage ボタンは緑色で丸く囲まれている。'}
 
 ::::::::::::::::::::::::::::::::::::: caution
 
-### Discarding is permanent
+### 破棄は元に戻せません
 
-Discarding throws away changes that were never committed. Git cannot bring them back,
-because it never saved them. That's one more reason to commit often.
+破棄すると、コミットされていない変更が捨てられます。
+git は一度もそれを保存していないので、取り戻すことはできません。
+こまめにコミットすべき理由が、またひとつ増えました。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Looking at the history
+## 履歴を見る
 
-To see past commits, expand the **Graph** section at the bottom of the Source Control view (in older versions of VS Code, the **Timeline** section of the Explorer).
-Each entry shows the commit message and its author (hover over it to see the time).
-Clicking a commit shows which files it changed.
+過去のコミットを見るには、ソース管理ビューの下部にある **Graph** セクションを展開します（古いバージョンの VS Code では、Explorer の **Timeline** セクションです）。
+各項目には、コミットメッセージと作者が表示されます（時刻はマウスを重ねると表示されます）。
+コミットをクリックすると、そのコミットで変更されたファイルが表示されます。
 
-![The Graph section lists commits, newest first.](fig/scm-graph.png){alt='Screenshot of the Source Control view. In the Graph section at the bottom, outlined in blue, are two commits: "Describe survey sites in README" (marked main) and "Add original field data" by Aiko Learner.'}
+![Graph セクションには、新しい順にコミットが一覧表示される。](fig/scm-graph.png){alt='ソース管理ビューのスクリーンショット。下部の Graph セクションが青で囲まれ、2 つのコミットが表示されている。"Describe survey sites in README"（main と表示）と、Aiko Learner による "Add original field data"。'}
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Commit, change, compare, undo
+## コミット、変更、比較、取り消し
 
-1. Edit `notes.md`: fix `apr 2` so it reads `Apr 2`. Save the file.
-2. Look at the diff in the Source Control view. Which line is red and which is green?
-3. Commit the change with a helpful message.
-4. Now delete the last line of `notes.md` (the `TODO` line) and save.
-5. Discard that change so that the `TODO` line comes back.
+1. `notes.md` を編集します。`apr 2` を `Apr 2` と読めるように修正します。ファイルを保存します。
+2. ソース管理ビューで差分を見ます。どの行が赤で、どの行が緑ですか？
+3. わかりやすいメッセージを付けて変更をコミットします。
+4. 次に、`notes.md` の最後の行（`TODO` の行）を削除して保存します。
+5. その変更を破棄して、`TODO` の行を元に戻します。
 
 :::::::::::::::::::::::: solution
 
-2. The old line (`apr 2 - north pond...`) is red; the new line (`Apr 2 - north pond...`) is green.
-3. Stage the change with **+**, type a message such as `Capitalise month in notes`, and click **Commit**.
-5. Hover over `notes.md` under **Changes** and click **Discard Changes**. The `TODO` line returns,
-   because it was part of the last commit.
+2. 古い行（`apr 2 - north pond...`）が赤、新しい行（`Apr 2 - north pond...`）が緑です。
+3. **+** で変更をステージし、`Capitalise month in notes` のようなメッセージを入力して **Commit** をクリックします。
+5. **Changes** の下の `notes.md` にマウスを重ねて **Discard Changes** をクリックします。
+   `TODO` の行は直前のコミットに含まれていたので、元に戻ります。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Who did what?
+## 誰が何をした？
 
-Your colleague shows you a results table and says: "The agent cleaned the data last week,
-and I fixed a couple of things by hand afterwards." One of the numbers looks wrong.
-How would a git history with good commit messages help you find out where it came from?
+同僚が結果の表を見せて、こう言います。「先週、エージェントがデータをクリーニングして、そのあとで私が手作業でいくつか修正したんだ。」
+数値のひとつがおかしいようです。
+よいコミットメッセージが付いた git の履歴は、それがどこから来たのかを突き止めるのにどう役立つでしょうか？
 
 :::::::::::::::::::::::: solution
 
-If the agent's cleaning and your colleague's hand edits were committed **separately**, with
-messages saying who did each, you can open the commit that changed that number and see whether
-it came from the agent or from a person. Without separate commits all you know is that
-*something* changed it.
+エージェントのクリーニングと同僚の手作業での編集が、それぞれ誰が行ったかを示すメッセージ付きで**別々に**コミットされていれば、その数値を変更したコミットを開いて、エージェントによるものか人によるものかを確認できます。
+コミットが分かれていなければ、*何か*がそれを変更したということしかわかりません。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Git records what changed, who changed it, when, and why.
-- With an AI agent, git is your record of who did what and your undo button.
-- Commit before every agent task, and commit the agent's work separately from your own.
-- Stage (+) then commit in the Source Control view.
-- Click a changed file to see its diff; use Discard Changes to undo uncommitted changes.
+- git は、何が変わったか、誰が、いつ、なぜ変更したかを記録します。
+- AI エージェントと作業するとき、git は「誰が何をしたか」の記録であり、元に戻すためのボタンでもあります。
+- エージェントのタスクの前には必ずコミットし、エージェントの作業は自分の作業とは別にコミットしましょう。
+- ソース管理ビューで、ステージ（+）してからコミットします。
+- 変更されたファイルをクリックすると差分が見られます。コミットしていない変更を取り消すには Discard Changes を使います。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::

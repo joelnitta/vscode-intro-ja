@@ -1,30 +1,29 @@
 ---
-title: Setup
+title: セットアップ
 ---
 
-Please complete these steps **before** the workshop. They take about 15 minutes.
-You do **not** need to install the Claude Code extension or get an API key in advance:
-we will do that together during the lesson.
+以下の手順は、ワークショップの**前に**済ませてください。
+所要時間は約 15 分です。
+Claude Code 拡張機能のインストールや API キーの取得を事前に行う必要は**ありません**。
+それらはレッスン中に一緒に行います。
 
-## Data Sets
+## データセット
 
-Download the [sample project (field-notes.zip)](data/field-notes.zip) and unzip it on your
-Desktop. You should end up with a folder called `field-notes` containing three files:
-`README.md`, `notes.md`, and `observations.csv`.
+[サンプルプロジェクト (field-notes.zip)](data/field-notes.zip) をダウンロードし、デスクトップに解凍してください。
+`field-notes` というフォルダができ、その中に `README.md`、`notes.md`、`observations.csv` の 3 つのファイルが入っているはずです。
 
-## Software Setup
+## ソフトウェアのセットアップ
 
 ::::::::::::::::::::::::::::::::::::::: discussion
 
-### Details
+### 詳細
 
-You need two programs:
+次の 2 つのプログラムが必要です。
 
-- **Visual Studio Code** (VS Code), a free code editor, version 1.94 or newer.
-- **git**, the version control system. VS Code uses it behind the scenes for its Source Control view.
+- **Visual Studio Code**（VS Code）：無料のコードエディタ。バージョン 1.94 以降。
+- **git**：バージョン管理システム。VS Code は、ソース管理ビューのために裏側で git を使います。
 
-You also need an internet connection during the workshop, because the AI agent runs on
-Anthropic's servers.
+AI エージェントは Anthropic のサーバー上で動くため、ワークショップ中はインターネット接続も必要です。
 
 :::::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -32,11 +31,11 @@ Anthropic's servers.
 
 ### Windows
 
-1. Download and run the VS Code installer from <https://code.visualstudio.com/>.
-   Accept the defaults. We recommend ticking **"Add to PATH"**.
-2. Download and install **Git for Windows** from <https://git-scm.com/downloads/win>.
-   The default options are fine. This also installs **Git Bash**.
-3. Restart VS Code after installing git.
+1. <https://code.visualstudio.com/> から VS Code のインストーラーをダウンロードして実行します。
+   設定は既定のままで構いません。**"Add to PATH"** にチェックを入れることをお勧めします。
+2. <https://git-scm.com/downloads/win> から **Git for Windows** をダウンロードしてインストールします。
+   既定のオプションで問題ありません。これにより **Git Bash** もインストールされます。
+3. git のインストール後、VS Code を再起動します。
 
 :::::::::::::::::::::::::
 
@@ -44,10 +43,10 @@ Anthropic's servers.
 
 ### MacOS
 
-1. Download VS Code from <https://code.visualstudio.com/>, unzip it, and drag
-   **Visual Studio Code** into your **Applications** folder.
-2. Open the **Terminal** app and type `git --version`. If git is not installed, macOS
-   offers to install the **Command Line Developer Tools**. Click **Install**.
+1. <https://code.visualstudio.com/> から VS Code をダウンロードして解凍し、**Visual Studio Code** を **Applications** フォルダにドラッグします。
+2. **Terminal** アプリを開き、`git --version` と入力します。
+   git がインストールされていない場合、macOS が **Command Line Developer Tools** のインストールを提案します。
+   **Install** をクリックしてください。
 
 :::::::::::::::::::::::::
 
@@ -55,28 +54,26 @@ Anthropic's servers.
 
 ### Linux
 
-1. Install VS Code by following the instructions for your distribution at
-   <https://code.visualstudio.com/docs/setup/linux>.
-2. Install git with your package manager, for example `sudo apt install git`
-   (Debian/Ubuntu) or `sudo dnf install git` (Fedora).
+1. お使いのディストリビューション向けの手順
+   <https://code.visualstudio.com/docs/setup/linux> に従って VS Code をインストールします。
+2. パッケージマネージャーで git をインストールします。
+   例えば `sudo apt install git`（Debian/Ubuntu）や `sudo dnf install git`（Fedora）です。
 
 :::::::::::::::::::::::::
 
-## Check your setup
+## セットアップの確認
 
-Open VS Code, then open the terminal with **View > Terminal** and type:
+VS Code を開き、**View > Terminal** でターミナルを開いて、次のように入力します。
 
 ```bash
 git --version
 ```
 
-You should see something like `git version 2.47.0`. If you get an error, please contact your
-instructor before the workshop.
+`git version 2.47.0` のような表示が出るはずです。
+エラーが出た場合は、ワークショップの前に講師に連絡してください。
 
-## Optional: Docker for the bonus episode
+## オプション：ボーナスエピソード用の Docker
 
-The optional episode [Bonus: dev containers](../episodes/dev-containers.md) also needs
-**Docker**. You don't need it for the main workshop. If you want to do that episode, install
-[Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows, macOS) or
-[Docker Engine](https://docs.docker.com/engine/install/) (Linux), start it, and check that
-`docker run --rm hello-world` prints `Hello from Docker!`.
+オプションのエピソード[ボーナス：開発コンテナ](../episodes/dev-containers.md)には **Docker** も必要です。
+通常のワークショップには必要ありません。
+このエピソードに取り組みたい場合は、[Docker Desktop](https://www.docker.com/products/docker-desktop/)（Windows、macOS）または [Docker Engine](https://docs.docker.com/engine/install/)（Linux）をインストールして起動し、`docker run --rm hello-world` が `Hello from Docker!` と表示することを確認してください。
