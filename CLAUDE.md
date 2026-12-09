@@ -18,6 +18,12 @@ user-level skill `carpentries-translate`. Load it before touching translations, 
   To update: merge `upstream/main` into `main`, merge `main` into `l10n_main`,
   diff against the base commit, re-translate what changed, then dispatch a build.
 
+## Deliberate differences from the English repo
+
+- `.github/workflows/docker_build_deploy.yaml`: `LANG`/`LC_ALL` set to `en_US.UTF-8` in the
+  build container, so page labels are translated. Re-apply after any Workbench workflow-update PR.
+- Local branch `ja-main` is pushed to `ja/main`; do not push it to the English repo.
+
 ## Japanese style decisions (this lesson)
 
 - Latin words and product names (not in backticks) are set off by half-width spaces:
