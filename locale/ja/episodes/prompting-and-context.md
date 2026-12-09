@@ -1,43 +1,44 @@
 ---
-title: 'Prompting and context'
+title: 'プロンプトとコンテキスト'
 teaching: 15
 exercises: 15
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do I write prompts that get useful results?
-- How do I point the agent at the right files?
-- How can I give the agent standing instructions for my project?
+- 役に立つ結果が得られるプロンプトを書くにはどうすればよいですか？
+- エージェントに適切なファイルを指し示すにはどうすればよいですか？
+- プロジェクトに関する常時有効な指示をエージェントに与えるにはどうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Improve a vague prompt by adding a goal, context, and constraints.
-- Use @-mentions to tell the agent which files matter.
-- Use Plan mode to review an approach before any changes are made.
-- Create a `CLAUDE.md` file with project instructions.
+- あいまいなプロンプトに、目的、コンテキスト、制約を加えて改善する
+- @ メンションを使って、どのファイルが重要かをエージェントに伝える
+- Plan モードを使って、変更が行われる前にアプローチをレビューする
+- プロジェクトの指示を書いた `CLAUDE.md` ファイルを作成する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## What makes a good prompt?
+## よいプロンプトとは？
 
-The agent only knows what is in your files and in your prompt. It cannot read your mind.
-A useful prompt usually has:
+エージェントが知っているのは、あなたのファイルとプロンプトの中にあることだけです。
+あなたの頭の中を読むことはできません。
+役に立つプロンプトには、たいてい次のものが含まれています。
 
-- **a goal**: what you want to end up with,
-- **context**: which files matter and what the work is for,
-- **constraints**: what *not* to do, and the format you want,
-- **a way to check**: how you (or the agent) will know it worked.
+- **目的**：最終的に何を得たいか
+- **コンテキスト**：どのファイルが重要で、何のための作業か
+- **制約**：*してはいけない*ことと、望む形式
+- **確認方法**：うまくいったことを、あなた（またはエージェント）がどう確かめるか
 
-Compare:
+次の 2 つを比べてみましょう。
 
 ```text
 clean up the data
 ```
 
-with:
+と
 
 ```text
 I'm preparing @observations.csv for a group meeting. Remove exact duplicate rows
@@ -45,38 +46,36 @@ only. Don't change any other values. Afterwards, tell me how many rows you remov
 and which ones.
 ```
 
-The second prompt is longer, but it leaves much less to guesswork, and it asks the agent
-to report what it did so that you can check.
+2 つ目のプロンプトは長いですが、推測に任せる部分がはるかに少なく、エージェントに行ったことを報告させて、あなたがチェックできるようにしています。
 
-## Pointing at files with @-mentions
+## @ メンションでファイルを指定する
 
-Type `@` in the prompt box followed by part of a file name, then pick the file from the list.
-This tells Claude exactly which file you mean. You can also select some lines in the editor
-before you type: Claude sees the selection and can work on just those lines.
+プロンプトボックスに `@` に続けてファイル名の一部を入力し、一覧からファイルを選びます。
+これで、どのファイルのことなのかを Claude に正確に伝えられます。
+入力する前にエディタで何行かを選択しておくこともできます。
+Claude は選択範囲を見ていて、その行だけを対象に作業できます。
 
-## Small steps beat big requests
+## 大きな依頼より小さなステップ
 
-A long, vague request ("tidy the whole project and write a report") gives the agent many chances
-to go wrong, and gives you a huge diff to review. Break the work into small steps,
-and commit after each one.
+長くてあいまいな依頼（「プロジェクト全体を整理してレポートを書いて」）は、エージェントが間違える機会を多く与え、あなたがレビューしなければならない差分も膨大になります。
+作業を小さなステップに分け、1 つ終えるごとにコミットしましょう。
 
-## Plan first
+## まず計画する
 
-For anything bigger than a small edit, switch to **Plan** mode (click the mode at the bottom of
-the prompt box, or type `/plan`). Claude will investigate and describe what it *intends* to do
-without changing anything. Read the plan, ask for changes, and only then let it proceed.
+小さな編集より大きなことをするときは、**Plan** モードに切り替えます（プロンプトボックスの下部にあるモードをクリックするか、`/plan` と入力します）。
+Claude は調査を行い、何も変更せずに、*何をするつもりか*を説明します。
+計画を読み、変更を依頼し、それから初めて進めさせましょう。
 
-## Starting fresh
+## 新しく始める
 
-Everything in the current conversation is sent to the model with every new request. When you
-move on to a different task, type `/clear` to start a new conversation. This keeps old,
-irrelevant instructions from confusing the agent, and it lowers the cost.
+現在の会話にあるものはすべて、新しいリクエストのたびにモデルに送られます。
+別のタスクに移るときは、`/clear` と入力して新しい会話を始めましょう。
+こうすると、古くて無関係な指示がエージェントを混乱させるのを防げ、コストも下がります。
 
-## Standing instructions: `CLAUDE.md`
+## 常時有効な指示：`CLAUDE.md`
 
-If you find yourself repeating the same instructions ("never change the raw data",
-"dates are YYYY-MM-DD"), put them in a file called `CLAUDE.md` in the top of your project folder.
-Claude Code reads this file at the start of every conversation in that project.
+同じ指示（「生データは絶対に変更しない」、「日付は YYYY-MM-DD」）を繰り返していることに気づいたら、それをプロジェクトフォルダの最上位にある `CLAUDE.md` というファイルに書いておきましょう。
+Claude Code は、そのプロジェクトでの会話を始めるたびに、このファイルを読み込みます。
 
 ```markdown
 # Project instructions
@@ -87,32 +86,33 @@ Claude Code reads this file at the start of every conversation in that project.
 - Keep changes small and explain what you changed.
 ```
 
-Because `CLAUDE.md` is an ordinary file in your project, commit it with git like any other file.
-Your collaborators then get the same instructions.
+`CLAUDE.md` はプロジェクト内の普通のファイルなので、ほかのファイルと同じように git でコミットします。
+そうすれば、共同作業者にも同じ指示が伝わります。
 
 ::::::::::::::::::::::::::::::::::::: instructor
 
-`/init` asks Claude to draft a `CLAUDE.md` for the project. Check whether it works in the
-extension panel for the version you're teaching with. If it doesn't, have learners write the file
-by hand as shown above, which is also a good exercise in thinking about what the agent needs to know.
+`/init` は、プロジェクトの `CLAUDE.md` の下書きを Claude に作らせるコマンドです。
+教える際に使うバージョンの拡張機能パネルで動作するか確認してください。
+動作しない場合は、上に示したように学習者に手書きでファイルを書かせましょう。
+それは、エージェントが何を知っておく必要があるかを考える、よい練習にもなります。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Improve the prompt
+## プロンプトを改善する
 
-Rewrite this prompt so that it has a goal, context, constraints, and a way to check:
+次のプロンプトを、目的、コンテキスト、制約、確認方法が含まれるように書き直してください。
 
 ```text
 make a chart
 ```
 
-Then try your prompt (commit first!) and review the result.
+そのあと、書き直したプロンプトを試して（先にコミットしましょう！）、結果をレビューしてください。
 
 :::::::::::::::::::::::: solution
 
-One possible improvement:
+改善の一例です。
 
 ```text
 Add a bar chart to @summary.html showing the total number of birds counted at each
@@ -126,26 +126,26 @@ me the total for each site so I can check the chart.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Write your own CLAUDE.md
+## 自分の CLAUDE.md を書く
 
-Create a `CLAUDE.md` for the `field-notes` project with at least three instructions.
-Commit it. Then type `/clear` and ask Claude, "What rules should you follow in this project?"
-Does it know about your instructions?
+`field-notes` プロジェクト用の `CLAUDE.md` を、少なくとも 3 つの指示を含めて作成します。
+それをコミットします。
+次に `/clear` と入力して、Claude に「このプロジェクトでは、どんなルールに従うべきですか？」と尋ねます。
+あなたの指示を知っていますか？
 
 :::::::::::::::::::::::: solution
 
-Claude should summarise the rules from your `CLAUDE.md` even though the new conversation never
-mentioned them, because it reads the file at the start of every conversation.
+新しい会話ではそれらのルールに一度も言及していなくても、Claude は会話を始めるたびにファイルを読み込むので、`CLAUDE.md` のルールを要約できるはずです。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Good prompts state a goal, context, constraints, and a way to check.
-- Use `@` to mention files, or select text, so the agent works on the right thing.
-- Break work into small steps; use Plan mode for anything larger.
-- Use `/clear` when you switch tasks.
-- Put standing project instructions in `CLAUDE.md` and commit it.
+- よいプロンプトには、目的、コンテキスト、制約、確認方法が書かれています。
+- `@` でファイルをメンションするか、テキストを選択して、エージェントが適切なものを対象に作業するようにしましょう。
+- 作業を小さなステップに分け、大きなことには Plan モードを使いましょう。
+- タスクを切り替えるときは `/clear` を使いましょう。
+- プロジェクトの常時有効な指示は `CLAUDE.md` に書き、コミットしましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::

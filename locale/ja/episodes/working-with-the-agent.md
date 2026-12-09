@@ -1,66 +1,69 @@
 ---
-title: 'Working with the agent'
+title: 'エージェントと作業する'
 teaching: 20
 exercises: 20
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- How do I ask the agent to change my files?
-- How do I review, accept, or reject the changes it proposes?
-- How do I record the agent's work in git?
+- ファイルの変更をエージェントに依頼するにはどうすればよいですか？
+- エージェントが提案する変更をレビューし、承認または却下するにはどうすればよいですか？
+- エージェントの作業を git に記録するにはどうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Follow the commit, prompt, review, verify, commit cycle.
-- Accept or reject individual changes proposed by the agent.
-- Check the agent's work instead of trusting it.
-- Write commit messages that record what the agent did.
+- コミット、プロンプト、レビュー、検証、コミットのサイクルに従う
+- エージェントが提案する個々の変更を承認または却下する
+- エージェントを信用するのではなく、その作業をチェックする
+- エージェントが行ったことを記録するコミットメッセージを書く
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## The working cycle
+## 作業サイクル
 
-Every task in this episode follows the same five steps:
+このエピソードのすべてのタスクは、同じ 5 つのステップに従います。
 
-1. **Commit**: make sure the Source Control view shows no uncommitted changes.
-2. **Prompt**: ask for one clear, small change.
-3. **Review**: read each proposed change in the diff and accept or reject it.
-4. **Verify**: check the result yourself.
-5. **Commit**: save the agent's work with a message that says it came from the agent.
+1. **コミット**：ソース管理ビューに、コミットされていない変更がないことを確認する。
+2. **プロンプト**：明確で小さな変更を 1 つ依頼する。
+3. **レビュー**：提案された各変更を差分で読み、承認または却下する。
+4. **検証**：結果を自分でチェックする。
+5. **コミット**：エージェントによるものであると書いたメッセージを付けて、エージェントの作業を保存する。
 
-## Task 1: fix the species names
+## タスク 1：種名を修正する
 
-Check that everything is committed, then ask:
+すべてコミットされていることを確認してから、次のように依頼します。
 
 ```text
 In observations.csv, make the species names consistent. Fix misspellings and
 use the same capitalisation everywhere, and do not change anything else.
 ```
 
-In **Manual** mode, Claude shows a side-by-side **diff** of each change it wants to make
-*before* it saves anything, and asks **"Make this edit to observations.csv?"** in the panel.
-You can answer:
+**Manual** モードでは、Claude は何かを保存する*前に*、行いたい各変更の左右並びの**差分**を表示し、パネルで **"Make this edit to observations.csv?"** と尋ねます。
+次のように答えられます。
 
-- **Yes**: make this one edit,
-- **Yes, allow all edits and deletes this session**: stop asking (avoid this while you are learning),
-- **No**: don't make the edit,
-- or type into **Tell Claude what to do instead** to reject the edit and explain what was wrong.
+- **Yes**：この 1 件の編集を行う
+- **Yes, allow all edits and deletes this session**：確認をやめる（学習中は避けてください）
+- **No**：編集を行わない
+- **Tell Claude what to do instead** に入力する：編集を却下して、何が間違っていたかを説明する
 
-![Claude proposes an edit. The diff (blue) shows exactly what would change; the panel (orange) asks for your decision.](fig/claude-proposed-edit.png){alt='Screenshot of VS Code with a diff of observations.csv. Line 7 is outlined in blue: on the left "blue jay" is highlighted in red and on the right "Blue Jay" in green, with the note "Claude, 1 line changed". In the Claude Code panel on the right, a box outlined in orange asks "Make this edit to observations.csv?" with the options Yes; Yes, allow all edits and deletes this session; No; and a field "Tell Claude what to do instead".'}
+![Claude が編集を提案している。差分（青）は何が変わるかを正確に示し、パネル（オレンジ）はあなたの判断を求めている。](fig/claude-proposed-edit.png){alt='observations.csv の差分を表示した VS Code のスクリーンショット。7 行目が青で囲まれ、左側では "blue jay" が赤で、右側では "Blue Jay" が緑で強調され、"Claude, 1 line changed" という注記がある。右側の Claude Code パネルでは、オレンジで囲まれたボックスが "Make this edit to observations.csv?" と尋ね、選択肢として Yes、Yes, allow all edits and deletes this session、No、および入力欄 "Tell Claude what to do instead" が表示されている。'}
 
-Read every red and green line. Did it only touch species names, as you asked? If so, choose **Yes**.
-If it changed something else, reject the change and tell Claude what was wrong.
-Claude may propose several edits one after another; check each one.
+赤と緑のすべての行を読みましょう。
+依頼したとおり、種名だけに触れていますか？
+そうであれば **Yes** を選びます。
+ほかの部分も変更していたら、その変更を却下して、何が間違っていたかを Claude に伝えます。
+Claude は複数の編集を続けて提案することがあるので、それぞれをチェックしてください。
 
-When it has finished, Claude summarises what it did. Compare the summary with the diffs you approved.
+Claude は作業を終えると、行ったことを要約します。
+その要約を、あなたが承認した差分と比べましょう。
 
-![Claude's summary after the three approved edits.](fig/claude-edit-summary.png){alt='Screenshot of the Claude Code panel showing a table of three changes: line 7 "blue jay" to "Blue Jay", line 12 "American Robbin" to "American Robin", and line 20 "Red winged Blackbird" to "Red-winged Blackbird". Claude adds that it did not touch anything else, including the lowercase "north pond" site name and the date formats, and that it has not committed the change.'}
+![承認した 3 件の編集のあとの Claude の要約](fig/claude-edit-summary.png){alt='Claude Code パネルのスクリーンショット。3 件の変更の表が表示されている。7 行目の "blue jay" が "Blue Jay" に、12 行目の "American Robbin" が "American Robin" に、20 行目の "Red winged Blackbird" が "Red-winged Blackbird" に。Claude は、小文字の地点名 "north pond" や日付の形式を含め、それ以外には何も触れていないこと、変更はコミットしていないことを付け加えている。'}
 
-Then **verify**: open the Source Control view and click `observations.csv` to see the full diff
-against your last commit. Finally, commit it with a message such as:
+次に**検証**します。
+ソース管理ビューを開いて `observations.csv` をクリックし、直前のコミットとの完全な差分を確認します。
+最後に、次のようなメッセージを付けてコミットします。
 
 ```text
 Standardise species names (edited by Claude Code, reviewed by me)
@@ -68,81 +71,82 @@ Standardise species names (edited by Claude Code, reviewed by me)
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### One task, one commit
+### 1 つのタスクに 1 つのコミット
 
-Keeping each agent task in its own commit means you can later see *exactly* what each request
-changed, and undo one task without undoing the others.
+エージェントのタスクごとに別々のコミットにしておけば、後で各リクエストが*何を*変更したのかを正確に確認でき、ほかのタスクを取り消さずに 1 つのタスクだけを取り消せます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Task 2: dates and site names
+## タスク 2：日付と地点名
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Consistent dates
+## 日付を統一する
 
-Following the five-step cycle, ask Claude to convert all dates in `observations.csv` to the
-`YYYY-MM-DD` format and to fix the capitalisation of site names.
+5 ステップのサイクルに従って、`observations.csv` のすべての日付を `YYYY-MM-DD` 形式に変換し、地点名の大文字・小文字を修正するよう Claude に依頼してください。
 
-How can you check that *no dates were changed to the wrong day*?
+*日付が間違った日に変換されていない*ことは、どうすれば確認できるでしょうか？
 
 :::::::::::::::::::::::: solution
 
-A possible prompt:
+プロンプトの一例です。
 
 ```text
 In observations.csv, change every date to YYYY-MM-DD format
 (for example 2026-04-03) and make the site names consistently capitalised.
 ```
 
-To verify, compare a few converted dates with the originals in the diff:
-`04/03/2026` should become `2026-04-03` and `April 16 2026` should become `2026-04-16`.
-Note that `04/03/2026` is ambiguous: it could be 4 March or 3 April. The surrounding rows
-and `notes.md` ("apr 3 oak woods") show it means 3 April. Did the agent get it right?
-Did it tell you about the ambiguity?
+検証するには、変換されたいくつかの日付を、差分の中の元の日付と比べます。
+`04/03/2026` は `2026-04-03` に、`April 16 2026` は `2026-04-16` になるはずです。
+`04/03/2026` はあいまいで、3 月 4 日とも 4 月 3 日とも読めることに注意してください。
+前後の行と `notes.md`（"apr 3 oak woods"）から、4 月 3 日を意味することがわかります。
+エージェントは正しく判断できましたか？
+あいまいさについて、あなたに知らせてくれましたか？
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Task 3: problems that need a human
+## タスク 3：人間が必要な問題
 
-Some of the problems in the data cannot be fixed just by reading the CSV file:
+データの問題の中には、CSV ファイルを読むだけでは修正できないものがあります。
 
-- the blank count for Canada Goose,
-- the count written as `two`,
-- the negative count `-3`,
-- the duplicated Mallard row.
+- Canada Goose の空欄の個体数
+- `two` と書かれた個体数
+- 負の個体数 `-3`
+- 重複した Mallard の行
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Let the agent ask
+## エージェントに質問させる
 
-Ask Claude:
+Claude に次のように依頼します。
 
 ```text
 Look at the remaining problems in observations.csv, using notes.md for context.
 For each one, suggest a fix and explain your reasoning, but don't edit anything yet.
 ```
 
-Which suggestions do you agree with? Which ones need *your* decision?
+どの提案に賛成しますか？
+どれが*あなたの*判断を必要としますか？
 
 :::::::::::::::::::::::: solution
 
-`notes.md` supports some fixes: the duplicate Mallard row was "entered twice", and `two` is
-"robin count in words", so it should be `2`. The geese were "too far to count", so the blank
-is real missing data and should stay blank (or become `NA`), **not** be filled in with a guess.
-For `-3` the notes say "maybe 3? 8?", so the data can't tell us the right value. That is a
-decision for the researcher, not the agent. Watch out if the agent confidently picks one!
+`notes.md` が裏付けてくれる修正もあります。
+重複した Mallard の行は "entered twice"（2 回入力された）で、`two` は "robin count in words"（ロビンの個体数を単語で書いたもの）なので、`2` にすべきです。
+ガンは "too far to count"（遠すぎて数えられなかった）ので、空欄は本当の欠測データであり、空欄のまま（または `NA` に）しておくべきで、推測で埋めては**いけません**。
+`-3` については、ノートに "maybe 3? 8?" とあるので、データからは正しい値がわかりません。
+これはエージェントではなく、研究者が決めることです。
+エージェントが自信満々にどれかを選んでいたら、注意してください！
 
-Once you have decided, tell Claude what to do (for example, "remove the duplicate row,
-change two to 2, leave the blank, and set the -3 count to NA"), review the diff, and commit.
+自分で決めたら、Claude に何をするか伝え（例えば「重複した行を削除し、two を 2 に変え、空欄はそのままにして、-3 の個体数を NA にして」）、差分をレビューして、コミットします。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Task 4: make something new
+## タスク 4：新しいものを作る
 
-Agents are also good at producing first drafts. Make sure your work is committed, then try:
+エージェントは、最初の下書きを作るのも得意です。
+作業がコミットされていることを確認してから、次を試してください。
 
 ```text
 Create a file summary.html that shows a table of the total count of each species
@@ -150,42 +154,39 @@ at each site, plus a short paragraph describing the survey. Use only
 observations.csv and notes.md as sources.
 ```
 
-Open `summary.html` in your web browser (right-click it in the Explorer and choose
-**Reveal in Finder** / **Reveal in File Explorer**, then double-click it).
+`summary.html` をウェブブラウザで開きます（Explorer で右クリックして **Reveal in Finder** / **Reveal in File Explorer** を選び、ダブルクリックします）。
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Check the totals
+## 合計を確認する
 
-Choose two numbers in the summary table and check them against `observations.csv` yourself.
-Are they correct? Did the paragraph say anything that isn't in the files?
+要約の表から 2 つの数値を選び、`observations.csv` と自分で照らし合わせて確認してください。
+それらは正しいですか？
+段落には、ファイルにないことが書かれていませんでしたか？
 
 :::::::::::::::::::::::: solution
 
-For example, the Mallard total at North Pond should be 12 + 15 + 9 = **36** once the duplicate
-row has been removed (51 if it hasn't). Agents sometimes add up wrongly, or add "facts" to the
-description that are not in your files (for example, inventing the weather or the name of the
-park). If you find a mistake, tell Claude about it, review the fix, and only commit when you're
-happy with the result.
+例えば、重複した行を削除したあとの North Pond の Mallard の合計は、12 + 15 + 9 = **36** になるはずです（削除していなければ 51 です）。
+エージェントは、足し算を間違えたり、説明にファイルにはない「事実」を付け加えたりすることがあります（例えば、天気や公園の名前を作り出すなど）。
+間違いを見つけたら、Claude に伝え、修正をレビューして、結果に納得できたときだけコミットしてください。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: instructor
 
-Agent output is not the same every time, so learners' results will differ from yours and
-from each other. That is a useful teaching moment, not a problem: ask learners to compare
-results and discuss why verification matters. If you are live-coding, narrate your
-reviewing ("I'm checking it only touched the species column...") as much as your prompting.
+エージェントの出力は毎回同じではないので、学習者の結果は、あなたの結果とも、学習者同士でも異なります。
+これは問題ではなく、よい教材になる場面です。学習者に結果を比べてもらい、なぜ検証が重要なのかを話し合ってください。
+ライブコーディングをする場合は、プロンプトを入力することと同じくらい、レビューの様子も声に出して説明してください（「species の列だけに触れているかを確認しています...」）。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Follow the cycle: commit, prompt, review, verify, commit.
-- Read every proposed diff; reject changes you didn't ask for.
-- Verify results yourself; agents can miscount or invent details.
-- Ask the agent to explain or suggest before letting it edit when a judgement call is involved.
-- Commit each agent task separately, with a message that records the agent's role.
+- コミット、プロンプト、レビュー、検証、コミットのサイクルに従いましょう。
+- 提案された差分はすべて読み、依頼していない変更は却下しましょう。
+- 結果は自分で検証しましょう。エージェントは数え間違えたり、詳細をでっち上げたりすることがあります。
+- 判断が必要な場合は、エージェントに編集させる前に、説明や提案をさせましょう。
+- エージェントのタスクごとに、エージェントの役割を記録するメッセージを付けて、別々にコミットしましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
