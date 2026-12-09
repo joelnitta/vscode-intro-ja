@@ -92,6 +92,8 @@ jobs:
       image: ${{ needs.preflight.outputs.dependency-image-ref }}
       env:
         WORKBENCH_PROFILE: "ci"
+        LANG: "en_US.UTF-8"
+        LC_ALL: "en_US.UTF-8"
         GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         RENV_PATHS_ROOT: /home/rstudio/lesson/renv
         RENV_PROFILE: "lesson-requirements"
