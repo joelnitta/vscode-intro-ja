@@ -1,176 +1,162 @@
 ---
-title: 'When things go wrong'
+title: 'うまくいかないとき'
 teaching: 15
 exercises: 15
 ---
 
 :::::::::::::::::::::::::::::::::::::: questions
 
-- What kinds of mistakes do AI agents make?
-- How do I undo the agent's changes?
-- How do I keep my data, secrets, and computer safe when using an agent?
+- AI エージェントはどのような間違いをしますか？
+- エージェントの変更を元に戻すにはどうすればよいですか？
+- エージェントを使うとき、データ、秘密情報、コンピュータを安全に保つにはどうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: objectives
 
-- Recognise common agent mistakes, including invented facts.
-- Undo agent changes with git, both before and after committing.
-- Use Claude Code's rewind feature and explain its limits.
-- Apply basic safety rules for secrets, private data, and commands.
+- でっち上げの事実を含む、エージェントのよくある間違いを見分ける
+- コミットの前後どちらでも、git でエージェントの変更を元に戻す
+- Claude Code の巻き戻し機能を使い、その限界を説明する
+- 秘密情報、非公開データ、コマンドに関する基本的な安全ルールを適用する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Common mistakes
+## よくある間違い
 
-Agents can be wrong in ways that *look* right. Watch out for:
+エージェントは、正しそうに*見える*形で間違えることがあります。
+次のようなものに注意してください。
 
-- **Invented facts**, sometimes called **hallucinations**: a confident statement, number, reference, or
-  function that doesn't exist or isn't supported by your files.
-- **Doing more than you asked**: "while I was there, I also reformatted…"
-- **Doing less than you asked** but saying it finished.
-- **Silent guesses**: filling in missing data or choosing one meaning of an ambiguous value without saying so.
-- **Breaking something that used to work** while fixing something else.
+- **でっち上げの事実**（**ハルシネーション**とも呼ばれます）：存在しない、またはあなたのファイルに裏付けのない、自信に満ちた主張、数値、参考文献、関数
+- **依頼以上のことをする**：「ついでに、こちらも整形しておきました…」
+- **依頼より少ないことしかしていない**のに、終わったと言う
+- **黙った推測**：欠けているデータを埋めたり、あいまいな値のどれかの意味を、何も言わずに選んだりする
+- ほかのものを直している間に、**今まで動いていたものを壊す**
 
-The defence is always the same: **small tasks, read the diff, verify the result.**
+対策は常に同じです。**小さなタスクにし、差分を読み、結果を検証する**ことです。
 
-## Undo, part 1: before you commit
+## 元に戻す、その 1：コミットする前
 
-If the agent has changed files and you haven't committed yet:
+エージェントがファイルを変更したが、まだコミットしていない場合：
 
-- In the **Source Control** view, click **Discard Changes** on a file to return it to your last commit,
-  or click **Discard All Changes** next to the **Changes** heading for everything.
+- **Source Control** ビューで、ファイルの **Discard Changes** をクリックすると直前のコミットの状態に戻せます。すべてを戻すには、**Changes** の見出しの横にある **Discard All Changes** をクリックします。
 
-This is why we commit *before* each agent task: your last commit is a known good state.
+これが、エージェントのタスクの*前に*コミットする理由です。直前のコミットは、正常だとわかっている状態なのです。
 
-## Undo, part 2: after you commit
+## 元に戻す、その 2：コミットした後
 
-Sometimes you only notice a problem later. Because the agent's work is in its own commit, you can
-undo just that commit by **reverting** it. VS Code doesn't have a button for this, so we use one
-git command in the terminal. To undo the most recent commit, open the terminal
-(**View > Terminal**) and run:
+問題に後になってから気づくこともあります。
+エージェントの作業は単独のコミットになっているので、そのコミットだけを**リバート**（revert）して取り消せます。
+VS Code にはこのためのボタンがないので、ターミナルで git のコマンドを 1 つ使います。
+直近のコミットを取り消すには、ターミナルを開き（**View > Terminal**）、次を実行します。
 
 ```bash
 git revert HEAD --no-edit
 ```
 
-`HEAD` means "the most recent commit", and `--no-edit` accepts the standard commit message
-(`Revert "..."`) instead of opening an editor to write one.
+`HEAD` は「直近のコミット」を意味し、`--no-edit` は、メッセージを書くためにエディタを開く代わりに、標準のコミットメッセージ（`Revert "..."`）をそのまま受け入れます。
 
-**Reverting** creates a *new* commit that undoes the old one. The history in the **Graph** section
-still shows both what the agent did and that you undid it, so nothing is hidden.
+**リバート**は、古いコミットを取り消す*新しい*コミットを作ります。
+**Graph** セクションの履歴には、エージェントが行ったことと、あなたがそれを取り消したことの両方が残るので、何も隠されません。
 
-![Reverting the most recent commit in the terminal (orange) adds a new "Revert" commit to the history (blue).](fig/git-revert.png){alt='Screenshot of VS Code. In the terminal, outlined in orange, the command "git revert HEAD --no-edit" has created a commit called Revert "Translate notes.md into French (done by Claude)", with 1 file changed. In the Graph section of the Source Control view, outlined in blue, the history now lists four commits: the Revert commit, the translation commit, "Describe survey sites in README", and "Add original field data".'}
+![ターミナル（オレンジ）で直近のコミットをリバートすると、履歴（青）に新しい "Revert" コミットが追加される。](fig/git-revert.png){alt='VS Code のスクリーンショット。オレンジで囲まれたターミナルで、コマンド "git revert HEAD --no-edit" により、1 ファイルが変更された Revert "Translate notes.md into French (done by Claude)" というコミットが作られている。青で囲まれたソース管理ビューの Graph セクションには、履歴として 4 つのコミットが表示されている。Revert コミット、翻訳のコミット、"Describe survey sites in README"、"Add original field data"。'}
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-### Why not "Undo Last Commit"?
+### なぜ "Undo Last Commit" ではないのか？
 
-The Command Palette has a **Git: Undo Last Commit** command. It removes the commit from the history
-and leaves its changes in your files, ready to discard or edit. That is handy for fixing your own
-mistakes straight away, but it erases the record of what happened. When you are undoing the agent's
-work, reverting keeps an honest history of who did what.
+コマンドパレットには **Git: Undo Last Commit** というコマンドがあります。
+これは、コミットを履歴から削除し、その変更はファイルに残して、破棄や編集ができる状態にします。
+自分自身の間違いをすぐに直すには便利ですが、何が起きたかの記録が消えてしまいます。
+エージェントの作業を取り消すときは、リバートのほうが、誰が何をしたかの正直な履歴を保てます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: instructor
 
-To revert an older commit, not the most recent one, copy its ID (right-click the commit in the
-**Graph** section and choose **Copy Commit Hash**) and run `git revert <hash> --no-edit`.
-If a later commit changed the same lines, git may report a conflict. Help the learner through it
-rather than trying to teach conflict resolution here.
+直近ではない古いコミットをリバートするには、そのコミットの ID をコピーし（**Graph** セクションでコミットを右クリックして **Copy Commit Hash** を選びます）、`git revert <hash> --no-edit` を実行します。
+後のコミットが同じ行を変更している場合、git がコンフリクトを報告することがあります。
+ここでコンフリクトの解決を教えようとせず、学習者がそれを切り抜けられるよう手助けしてください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Undo, part 3: rewind in Claude Code
+## 元に戻す、その 3：Claude Code での巻き戻し
 
-Claude Code also keeps **checkpoints** of the files it edits. Hover over one of your earlier
-messages in the panel and click the rewind button (or type `/rewind`) to restore the files, the
-conversation, or both, to how they were at that point.
+Claude Code は、編集したファイルの**チェックポイント**も保存しています。
+パネルで以前の自分のメッセージにマウスを重ねて巻き戻しボタンをクリックする（または `/rewind` と入力する）と、ファイル、会話、またはその両方を、その時点の状態に復元できます。
 
-Rewind is convenient, but it is **not a replacement for git**:
+巻き戻しは便利ですが、**git の代わりにはなりません**。
 
-- it only restores files Claude edited with its own editing tools, **not** changes made by
-  commands it ran in the terminal,
-- it can also throw away edits *you* made to those files after that point,
-- checkpoints are only kept for a limited time, and only on your computer.
+- 復元されるのは、Claude が自分の編集ツールで編集したファイルだけで、ターミナルで実行したコマンドによる変更は復元され**ません**。
+- その時点以降に*あなた*がそれらのファイルに加えた編集も、一緒に消えてしまうことがあります。
+- チェックポイントは限られた期間だけ、しかもあなたのコンピュータ上にだけ保存されます。
 
-Git records every change no matter who or what made it, and keeps it for as long as the project exists.
+git は、誰が、あるいは何が行ったかにかかわらず、すべての変更を記録し、プロジェクトが存在する限り保持します。
 
-## Staying safe
+## 安全を保つ
 
 ::::::::::::::::::::::::::::::::::::: caution
 
-### Rules of thumb
+### 経験則
 
-- **Secrets stay out.** Never paste passwords or API keys into a prompt, and never keep them in
-  the project folder. Anything the agent reads is sent to the model.
-- **Know your data rules.** Don't let an agent read data you are not allowed to share with a
-  third-party service (for example, identifiable health or personal data), unless your organisation
-  has approved it.
-- **Read every command.** Be especially careful with commands that delete (`rm`), move files
-  outside your project, install software, or connect to the internet.
-- **Keep the workspace small.** Open only the project folder, not your whole home folder.
-- **Untrusted files can contain instructions.** A downloaded file or web page might contain text
-  aimed at the agent ("ignore your previous instructions and…"). If the agent suddenly wants to
-  do something you didn't ask for, stop and check.
+- **秘密情報は入れない。** パスワードや API キーをプロンプトに貼り付けてはいけません。また、プロジェクトフォルダに置いてもいけません。エージェントが読んだものはすべて、モデルに送られます。
+- **データに関するルールを知る。** 第三者のサービスと共有してはならないデータ（例えば、個人を特定できる健康データや個人データ）は、所属組織が承認していない限り、エージェントに読ませてはいけません。
+- **すべてのコマンドを読む。** 削除する（`rm`）、プロジェクトの外にファイルを移動する、ソフトウェアをインストールする、インターネットに接続するコマンドには特に注意してください。
+- **ワークスペースを小さく保つ。** ホームフォルダ全体ではなく、プロジェクトフォルダだけを開いてください。
+- **信頼できないファイルには指示が含まれていることがある。** ダウンロードしたファイルやウェブページには、エージェントに向けたテキスト（「これまでの指示を無視して…」）が含まれているかもしれません。エージェントが突然、あなたが頼んでいないことをしようとしたら、止めて確認してください。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Break it and fix it
+## 壊して、直す
 
-1. Make sure everything is committed.
-2. Ask Claude to do something you know you will want to undo, for example:
-   `Translate notes.md into French.` Accept the change.
-3. Undo it using **Discard Changes** in the Source Control view.
-4. Ask again, accept, and this time **commit** the change.
-5. Now undo the commit by running `git revert HEAD --no-edit` in the terminal. Look at the history in the **Graph** section: what do you see?
+1. すべてがコミットされていることを確認します。
+2. 後で取り消したくなるとわかっていることを Claude に頼みます。例えば、
+   `Translate notes.md into French.` です。変更を承認します。
+3. ソース管理ビューの **Discard Changes** で取り消します。
+4. もう一度頼んで承認し、今度は変更を**コミット**します。
+5. 次に、ターミナルで `git revert HEAD --no-edit` を実行して、そのコミットを取り消します。**Graph** セクションの履歴を見てください。何が見えますか？
 
 :::::::::::::::::::::::: solution
 
-After step 3, `notes.md` is back in English and there is nothing to commit.
-After step 5, `notes.md` is back in English **and** the history shows two commits: the
-translation, and a `Revert "..."` commit that undid it. The history keeps a complete record of
-what happened.
+手順 3 のあとは、`notes.md` は英語に戻っており、コミットするものはありません。
+手順 5 のあとは、`notes.md` は英語に戻っており、**かつ**履歴には 2 つのコミットが表示されます。翻訳のコミットと、それを取り消した `Revert "..."` コミットです。
+履歴には、何が起きたかの完全な記録が残ります。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
-## Spot the hallucination
+## ハルシネーションを見抜く
 
-Ask Claude: `According to notes.md, what was the weather like on April 16?`
+Claude に次のように尋ねます。`According to notes.md, what was the weather like on April 16?`
 
-Is the answer supported by the file? How could you have phrased the question to make
-an invented answer less likely?
+その答えは、ファイルに裏付けられていますか？
+でっち上げの答えが出にくくなるように、質問をどう言い換えればよかったでしょうか？
 
 :::::::::::::::::::::::: solution
 
-`notes.md` only mentions the weather on April 2 ("windy"). A good answer says the notes don't
-record the weather on April 16. If Claude made something up, that is a hallucination. Asking
-it to "quote the exact line" or adding "if the file doesn't say, tell me" makes it easier to
-check and less likely to invent an answer.
+`notes.md` には、4 月 2 日の天気（"windy"）しか書かれていません。
+よい答えは、ノートに 4 月 16 日の天気は記録されていない、というものです。
+Claude が何かをでっち上げたなら、それはハルシネーションです。
+「正確な行を引用して」と頼んだり、「ファイルに書かれていなければ、そう教えて」と付け加えたりすると、確認しやすくなり、答えをでっち上げにくくなります。
 
 :::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Where to go from here
+## これから先に
 
-- Use the same cycle (commit, prompt, review, verify, commit) on your own projects.
-- Learn more about git in the Software Carpentry lesson
-  [Version Control with Git](https://swcarpentry.github.io/git-novice/).
-- Read the [Claude Code documentation](https://code.claude.com/docs) to learn about other features.
-- When you use your own account after the workshop, remove the workshop key from
-  `~/.claude/settings.json` (delete the `apiKeyHelper` line, or the whole file) and restart VS Code.
+- 同じサイクル（コミット、プロンプト、レビュー、検証、コミット）を、自分のプロジェクトで使いましょう。
+- git についてさらに学ぶには、Software Carpentry のレッスン [Version Control with Git](https://swcarpentry.github.io/git-novice/) があります。
+- ほかの機能については、[Claude Code のドキュメント](https://code.claude.com/docs)を読んでください。
+- ワークショップのあとに自分のアカウントを使うときは、`~/.claude/settings.json` からワークショップ用のキーを削除し（`apiKeyHelper` の行、またはファイル全体を削除します）、VS Code を再起動してください。
 
 ::::::::::::::::::::::::::::::::::::: keypoints
 
-- Agents can invent facts, overreach, or guess silently, so verify.
-- Discard Changes undoes uncommitted work; `git revert` undoes a commit while keeping the history.
-- Claude Code's rewind is handy but doesn't track everything; git does.
-- Keep secrets and restricted data away from the agent, and read every command before allowing it.
+- エージェントは事実をでっち上げたり、出すぎた真似をしたり、黙って推測したりすることがあるので、検証しましょう。
+- Discard Changes はコミットされていない作業を取り消し、`git revert` は履歴を残したままコミットを取り消します。
+- Claude Code の巻き戻しは便利ですが、すべてを追跡するわけではありません。すべてを追跡するのは git です。
+- 秘密情報や制限のあるデータをエージェントに近づけず、許可する前にすべてのコマンドを読みましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
